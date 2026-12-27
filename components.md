@@ -93,3 +93,9 @@ Open:
 
 ### 404 page (owner, 2026-11-04)
 - `app/not-found.tsx`: Header, centred Doto `.display-pixel` heading, subline, lime Retry CTA to `/` and a See works link. Reference: 21st.dev Pixeleted 404, without its picture and circle text.
+
+### Story-first case study template (proposed 2026-12-27, not yet reviewed by the owner)
+- From a portfolio-presentation guideline Riz shared: lead with the final solution and impact, pick only 2 to 3 pivotal moments (a roadblock, a tradeoff, or feedback that forced a pivot), and end with what was learned or would be done differently. No step-by-step "first I did this" sections.
+- A case study opts in by setting `result`, `moments` and `lessons` in `lib/case-studies.ts`; `sections` can then be empty. `ResultView`, `MomentsView` and `LessonsView` in `components/CaseStudy.tsx`.
+- Order: hero (the final solution), 01 The result (three impact cells, Before / After, the before-after figure, What shipped steps, how impact was measured), 02 Pivotal moments (each with a Pivot / Roadblock / Tradeoff chip, The situation, What I did, What it changed, then its full-width visuals), 03 Looking back (What I learned, and What I'd do differently when supplied), then the conclusion quote.
+- Hajj is the first page on it. Every fact comes from its earlier page; the `+25%` card metric stays off. "What I'd do differently" is left out until Riz supplies it. The flow-composite, phase-dashboards and PM comparison images are no longer on the page.
