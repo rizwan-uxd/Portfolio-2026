@@ -6,10 +6,10 @@ import type { WorkIconName } from "@/components/WorkIcons";
 export type Highlight = { icon: WorkIconName; label: string; body: string };
 
 export const workHighlights: Record<string, Highlight[]> = {
-  "hajj-operations-platform": [
-    { icon: "git-branch", label: "Governance decision", body: "The validated model inverted the first assumption: the project manager reports reality, the Mecca team reviews, then approves or sends it back." },
-    { icon: "clipboard-list", label: "Data-entry platform", body: "A separate product surface, deliberately not part of the CEO portal: login, project list, add or update, approval, reporting." },
-    { icon: "layers", label: "States as reusable patterns", body: "On Track, Delayed, Completed Early, Completed Late and Not Started, authored as reusable patterns rather than one-off screens." },
+  "hajj-operations-platform": [ // matches the story-first case study (2026-12-27)
+    { icon: "timer", label: "2 h → 25 min", body: "The daily operations report went from about 2 hours to 25 minutes (estimated)." },
+    { icon: "git-branch", label: "Corrected operating model", body: "Project managers capture, the Mecca team validates, the platform publishes, and the CEO and operations decide." },
+    { icon: "layers", label: "Two systems, one workflow", body: "The Power BI dashboard and the data-entry form stay separate, linked by shared statuses, approvals and language." },
   ],
   "dubainow-mobile-app": [
     { icon: "component", label: "Design System Approach", body: "Reusable components to establish consistency in all services." },
