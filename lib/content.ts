@@ -143,6 +143,7 @@ export const works: Work[] = [
     title: "DubaiNow Mobile App",
     metric: "70%",
     metricLabel: "CSAT score",
+    metricNote: "Across the redesigned services, against a 60% target.",
     chip: "Product design · Government sector",
     summary: "Built the DubaiNow design system and used it to deliver 28 new and 29 enhanced government services in a year, lifting CSAT to 70%.",
     overview: [
@@ -187,6 +188,7 @@ export const works: Work[] = [
     title: "Secure Communication App",
     metric: "3 months",
     metricLabel: "Dev time saved",
+    metricNote: "One design system served two product lines.",
     chip: "Design systems",
     summary: "Designed a secure enterprise communication platform for iOS, Android and desktop, on a scalable design system with light and dark themes that standardised workflows across two product lines.",
     overview: [
@@ -232,6 +234,7 @@ export const works: Work[] = [
     title: "Emirates Islamic Digital UX",
     metric: "55%",
     metricDelta: "+35%", // below 20% to 55%, shown in a tinted change pill (owner, 2026-11-04)
+    metricNote: "A weekly average by sprint 20, beating the 50% target.",
     metricLabel: "Digital customer retention, up from below 20%", // owner's PDF portfolio 3.0 is final; the old +30% task completion was in no source (2026-11-04)
     chip: "Product design · Banking",
     summary: "Fixed recurring pain points and shipped customer-requested features across Emirates Islamic’s mobile, tablet and online banking, lifting digital customer retention from below 20% to a weekly average of 55% in 20 sprints.",
