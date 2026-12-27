@@ -4,7 +4,7 @@ import { CompareSlider } from "@/components/CompareSlider";
 import { DottedArrow } from "@/components/DottedArrow";
 import { ScreenShowcase } from "@/components/ScreenShowcase";
 import { FeatureCards, FeatureList, IconGrid } from "@/components/CaseFeatures";
-import { caseStudySection, nextCaseStudies, type Block, type CaseStudy as Study, type Comparison, type Definition, type Figure, type Lessons, type Moment, type Result, type Section, type Step } from "@/lib/case-studies";
+import { caseStudySection, nextCaseStudies, type Block, type CaseStudy as Study, type Comparison, type Definition, type Figure, type Moment, type Result, type Section, type Step } from "@/lib/case-studies";
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
 const fullWidth = "(min-width: 1214px) 1116px, 100vw";
@@ -164,23 +164,7 @@ function ResultView({ result }: { result: Result }) {
           ))}
         </ul>
       </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6 lg:px-12 lg:pb-8 lg:pt-4">
-        {([[caseStudySection.before, result.before, false], [caseStudySection.after, result.after, true]] as const).map(([label, items, now]) => (
-          <div key={label} className={`flex flex-col gap-4 rounded-lg border p-4 lg:p-6 ${now ? "border-brand/60" : "border-hairline"}`}>
-            <p className={`micro ${now ? "text-brand" : "text-muted-foreground"}`}>{label}</p>
-            <ul className={`flex list-disc flex-col gap-2 pl-5 ${now ? "marker:text-brand" : "text-muted-foreground"}`}>
-              {items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
       <Visuals figures={result.figures} />
-      {result.steps && (
-        <div className="flex flex-col gap-4 lg:px-12 lg:pb-8 lg:pt-4">
-          <p className="micro text-muted-foreground">{caseStudySection.shipped}</p>
-          <Steps steps={result.steps} />
-        </div>
-      )}
       {result.note && <p className="micro text-muted-foreground lg:px-12 lg:pb-12 lg:pt-4">{result.note}</p>}
     </section>
   );
@@ -212,30 +196,6 @@ function MomentsView({ moments }: { moments: Moment[] }) {
           <Visuals comparisons={moment.comparisons} figures={moment.figures} />
         </article>
       ))}
-    </section>
-  );
-}
-
-function LessonsView({ lessons }: { lessons: Lessons }) {
-  const columns = [[caseStudySection.learned, lessons.learned], ...(lessons.differently?.length ? [[caseStudySection.differently, lessons.differently] as const] : [])] as const;
-  return (
-    <section className="flex flex-col gap-6 border-t border-hairline px-4 py-12 lg:gap-8 lg:px-12 lg:pb-8 lg:pt-16">
-      <SectionHead index={2} eyebrow={caseStudySection.lessons} title={caseStudySection.lessonsTitle} wide />
-      <div className={`grid grid-cols-1 gap-4 lg:gap-6 ${columns.length > 1 ? "lg:grid-cols-2" : ""}`}>
-        {columns.map(([label, items]) => (
-          <div key={label} className="flex flex-col gap-4 rounded-lg border border-hairline bg-card p-4 lg:p-6">
-            <p className="micro text-brand">{label}</p>
-            <ol className="flex flex-col">
-              {items.map((item, i) => (
-                <li key={item} className="flex items-start gap-3 border-hairline py-4 first:pt-0 last:pb-0 not-first:border-t lg:gap-4">
-                  <span className="micro shrink-0 pt-1 text-brand">{number(i)}</span>
-                  <span className="min-w-0 flex-1">{item}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
     </section>
   );
 }
@@ -374,7 +334,6 @@ export function CaseStudy({ study }: { study: Study }) {
 
       {study.result && <ResultView result={study.result} />}
       {study.moments && <MomentsView moments={study.moments} />}
-      {study.lessons && <LessonsView lessons={study.lessons} />}
       {study.sections.map((section, i) => <SectionView key={section.eyebrow} section={section} index={i} />)}
 
       {/* Conclusion as a framed quote on a dot grid, brand squares on the corners, after 21st.dev's dot-pattern quote by designali-in (owner, 2026-11-04). */}
@@ -385,11 +344,19 @@ export function CaseStudy({ study }: { study: Study }) {
             <span key={corner} aria-hidden className={`absolute size-3 bg-brand ${corner}`} />
           ))}
           <div className="relative flex flex-col gap-4 px-6 py-10 lg:gap-8 lg:px-16 lg:py-20">
-            <p className="micro text-brand">{caseStudySection.conclusion}</p>
+            <p className="micro text-brand">{study.lessons ? caseStudySection.learned : caseStudySection.conclusion}</p>
             <blockquote className="case-statement">
               <span>“{study.conclusion.statement[0]}</span> <span className="font-light text-muted-foreground">{study.conclusion.statement[1]}”</span>
             </blockquote>
             {study.conclusion.rest && <p className="max-w-[var(--case-subtitle-w)] text-muted-foreground">{study.conclusion.rest}</p>}
+            {study.lessons?.differently?.length ? (
+              <div className="flex flex-col gap-3 border-t border-hairline pt-6 lg:pt-8">
+                <p className="micro text-brand">{caseStudySection.differently}</p>
+                <ul className="flex max-w-[var(--case-subtitle-w)] list-disc flex-col gap-2 pl-5 text-muted-foreground marker:text-brand">
+                  {study.lessons.differently.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>

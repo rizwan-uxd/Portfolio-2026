@@ -47,9 +47,7 @@ export type Impact = { value: string; label: string; body: string };
 export type Result = {
   title: string;
   impact: Impact[]; // 3 cells; values may be qualitative when nothing was measured
-  before: string[]; after: string[];
-  steps?: Step[]; // what shipped, in order
-  figures?: Figure[];
+  figures?: Figure[]; // one before/after that proves the change
   note?: string; // how the impact was or wasn't measured
 };
 export type MomentKind = "Pivot" | "Roadblock" | "Tradeoff";
@@ -58,7 +56,7 @@ export type Moment = {
   situation: string; decision: string; outcome: string;
   figures?: Figure[]; comparisons?: Comparison[];
 };
-export type Lessons = { learned: string[]; differently?: string[] };
+export type Lessons = { differently?: string[] }; // the conclusion quote is what was learned
 export type CaseStudy = {
   slug: string;
   title: [string, string]; // 2nd half muted
@@ -111,79 +109,30 @@ export const caseStudies: CaseStudy[] = [
       title: "Leadership now sees the operation as it happens, not at the next meeting",
       impact: [
         { value: "Live", label: "2026 Hajj season", body: "Delivered at MVP 3, in time for the season." },
-        { value: "One view", label: "Instead of a deck per department", body: "Readiness, load, interruptions and risk on one shared dashboard for the CEO and operations." },
+        { value: "One view", label: "Instead of a deck per department", body: "Readiness, load, interruptions and risk on one dashboard for the CEO and operations." },
         { value: "One trail", label: "For every project update", body: "Project managers report, the Mecca team approves or sends back, and the history is kept." },
       ],
-      before: [
-        "Status assembled by hand in PowerPoint decks.",
-        "Each department reporting in its own structure and terminology.",
-        "Progress reviewed in physical meetings, on the meeting’s schedule.",
-        "No digital view of consumption, outages, overloads or readiness.",
-      ],
-      after: [
-        "Project managers report ground reality in a structured entry flow.",
-        "The Mecca team validates each submission before it is published.",
-        "Approved data flows straight into digital reporting.",
-        "One dashboard shifts focus before, during and after Hajj.",
-      ],
-      steps: [
-        { label: "Capture", actor: "Project manager", body: "Reports ground reality against their own projects, in a structured entry flow rather than a deck." },
-        { label: "Validate", actor: "Mecca team", body: "Reviews each submission and either approves it or sends it back for revision, with the trail preserved." },
-        { label: "Publish", actor: "The platform", body: "Approved information moves into structured digital reporting instead of a scheduled review meeting." },
-        { label: "Decide", actor: "CEO & operations", body: "Read readiness, load, interruptions and risk from a shared view, and act on them in the same cycle." },
-      ],
-      figures: [{ src: `${hajj}/legacy-vs-digital.png`, w: 3184, h: 1944, alt: "A legacy Arabic project report slide next to the new digital project detail screens that replaced it.", caption: "Before and after: the legacy reporting slide, and the digital surface that replaced it." }],
-      note: "The change is qualitative and stated as such. No adoption, time-saving or performance figures were measured, so none are claimed.",
+      figures: [{ src: `${hajj}/legacy-vs-digital.png`, w: 3184, h: 1944, alt: "A legacy Arabic project report slide next to the new digital project detail screens that replaced it.", caption: "Before: a hand-built reporting slide per department. After: one digital surface, validated before it is published." }],
+      note: "No adoption, time-saving or performance figures were measured, so none are claimed.",
     },
     moments: [
       {
         kind: "Pivot",
         title: "The Mecca team wouldn’t edit the data. They would approve it.",
-        situation: "The brief assumed Mecca users would correct project data directly, and the first information architecture was built that way.",
-        decision: "I took that structure into users and stakeholder workshops before designing on top of it. The validated model inverted it: the project manager reports reality, the Mecca team reviews, then approves and publishes or sends it back.",
-        outcome: "Catching it before the downstream design was built kept the approval trail, the states and the whole data-entry surface aligned with how the organisation actually works. It was the clearest UX-leadership moment on the project.",
-        figures: [{ src: `${hajj}/governance-flow.png`, w: 3344, h: 1360, alt: "The initial information architecture next to the structure confirmed in the users and stakeholder workshop sessions.", caption: "The initial understanding, and the structure confirmed in workshop." }],
+        situation: "The brief assumed Mecca users would correct project data directly.",
+        decision: "I tested that structure in users and stakeholder workshops before designing on it. It inverted: project managers report, the Mecca team approves or sends back.",
+        outcome: "Caught before downstream design began, so the approval trail, states and data-entry surface match how the organisation actually works.",
+        figures: [{ src: `${hajj}/governance-flow.png`, w: 3344, h: 1360, alt: "The initial information architecture next to the structure confirmed in the users and stakeholder workshop sessions.", caption: "The initial structure, and the one confirmed in workshop." }],
       },
       {
         kind: "Roadblock",
         title: "Power BI, a fixed data model and Arabic source reports",
-        situation: "The dashboards had to run on Power BI, whose chart types are limited. The underlying data model could not be changed. The source reports were in Arabic.",
-        decision: "I investigated which visualisation patterns Power BI actually supports and shaped the information design around them. I restructured how information was surfaced without touching the source structure. Reports were translated for the design work, and terminology was checked with native speakers before it entered the interface.",
-        outcome: "The design worked inside constraints that could not move, and the interface uses terminology that native speakers had verified.",
-        comparisons: [{
-          title: "CEO during dashboard",
-          before: { src: `${hajj}/compare/ceo-wireframe.png`, w: 1243, h: 779, alt: "Wireframe of the CEO dashboard: readiness index, project and maintenance summaries, site map, risks and safety reports." },
-          after: { src: `${hajj}/compare/ceo-ui.png`, w: 1243, h: 779, alt: "Delivered UI of the CEO dashboard, with the readiness index, projects at risk, site distribution and drill test countdown." },
-          caption: "The CEO dashboard, from wireframe to the delivered interface.",
-        }],
-      },
-      {
-        kind: "Tradeoff",
-        title: "A separate product for the people reporting reality",
-        situation: "Data entry could have lived inside the CEO portal as one more screen.",
-        decision: "I made it its own product surface: login, project list, add or update, approval, reporting. Its states, from On Track and Delayed to send-back and error, became reusable patterns rather than one-off screens.",
-        outcome: "It meant a second surface to design, but the people reporting reality never work around an executive’s view of it, and both surfaces share one vocabulary across the workflow.",
-        comparisons: [
-          {
-            title: "New project entry",
-            before: { src: `${hajj}/compare/entry-wireframe.png`, w: 1241, h: 700, alt: "Wireframe of the data-entry platform's new project entry form, on the project info step." },
-            after: { src: `${hajj}/compare/entry-ui.png`, w: 1241, h: 700, alt: "Final UI of the new project entry form, on the project info step." },
-          },
-          {
-            title: "Mecca users review screen",
-            before: { src: `${hajj}/compare/review-wireframe.png`, w: 1194, h: 672, alt: "Wireframe of the Mecca review screen: the projects table with a project's details open in a side panel." },
-            after: { src: `${hajj}/compare/review-ui.png`, w: 1194, h: 672, alt: "Final UI of the Mecca review screen, with the project details panel and the approve and publish action." },
-            caption: "The data-entry platform: entry and review, wireframe to final UI.",
-          },
-        ],
+        situation: "Power BI’s chart types are limited, the data model could not change, and the source reports were in Arabic.",
+        decision: "I designed around the charts Power BI supports and changed how information surfaced, not the source structure. Terminology was checked with native speakers.",
+        outcome: "The dashboards shipped inside constraints that could not move, in the organisation’s own vocabulary.",
       },
     ],
-    lessons: {
-      learned: [
-        "Validate the governance model before designing on top of it. The workshops changed who edits what, and everything downstream followed from that.",
-        "The real deliverable was how information moves through the organisation, from ground reality to a leadership decision. The dashboard is only where it surfaces.",
-      ],
-    },
+    lessons: {}, // "What I’d do differently" renders under the conclusion once the owner supplies it
     conclusion: { statement: ["The real transformation wasn’t the dashboard.", "It was changing how operational information moved through the organisation, from ground reality to leadership decision."] },
   },
   {
@@ -826,16 +775,11 @@ export const caseStudySection = {
   prototypeOpen: "Open in a new tab",
   // Story-first template labels (ours, not from the live site; proposed 2026-12-27)
   result: "The result",
-  before: "Before",
-  after: "After",
-  shipped: "What shipped",
   moments: "Pivotal moments",
   momentsTitle: "The decisions that shaped it",
   situation: "The situation",
   decision: "What I did",
   outcome: "What it changed",
-  lessons: "Looking back",
-  lessonsTitle: "What I’d take to the next project",
   learned: "What I learned",
   differently: "What I’d do differently",
 };
