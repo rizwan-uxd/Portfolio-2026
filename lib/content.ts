@@ -78,12 +78,8 @@ export const works: Work[] = [
       {
         label: "Team",
         value: "Led 4 designers, with PM, Ops, Mecca and development counterparts"
-      },
-      {
-        label: "Delivery",
-        value: "2026 Hajj season, MVP 3"
       }
-    ],
+    ], // Delivery removed from the home card (owner, 2026-12-27); the case study keeps it
     initialScreens: 2,
     screens: [
       {
