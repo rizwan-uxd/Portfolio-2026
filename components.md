@@ -104,3 +104,4 @@ Open:
 ### Selected works highlight squares (owner, 2026-12-27)
 - Headings start at the same height under the icon in every square, for every project; spare space falls at the bottom (no `mt-auto`).
 - Option A for Hajj: a work with `metricNote` gets a double-width metric card (micro "Impact", the metric, its label as a subtitle, the note) beside two highlights: Corrected workflow and Two linked systems. The 79% stays "estimated". Option B (full-width band) and keeping the old row were rejected.
+- The metric square has no "Impact" label on any project (owner, 2026-12-27): icon, then the number, then its label.

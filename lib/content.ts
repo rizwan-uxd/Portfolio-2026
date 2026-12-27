@@ -277,7 +277,6 @@ export const works: Work[] = [
 
 export const worksSection = {
   heading: ["Selected works", "Enterprise impact"], // 2nd line muted
-  metricLabel: "Impact", // title of the metric square
   readCase: "Read the full case study ↗",
 };
 

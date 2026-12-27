@@ -50,7 +50,7 @@ function StoryCard({ work }: { work: Work }) {
   );
 }
 
-// Headings start at the same height under the icon in every square; spare space falls at the bottom (owner, 2026-12-27).
+// No "Impact" label on the metric square (owner, 2026-12-27). Headings start at the same height under the icon in every square; spare space falls at the bottom (owner, 2026-12-27).
 // A work with a metricNote gets a double-width metric card with the note under its label (Option A, owner 2026-12-27).
 function Squares({ work }: { work: Work }) {
   const square = "works-fig works-square flex flex-col gap-3 rounded-xl border border-hairline bg-card p-6";
@@ -58,8 +58,7 @@ function Squares({ work }: { work: Work }) {
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div className={`${square}${work.metricNote ? " sm:col-span-2" : ""}`}>
         <WorkIcon name="trending-up" />
-        {work.metricNote ? <p className="micro pt-6 text-muted-foreground">{worksSection.metricLabel}</p> : <p className="subtitle pt-6">{worksSection.metricLabel}</p>}
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 pt-6">
           <div className="flex flex-wrap items-center gap-3">
             <p className="headline works-metric text-brand"><CountUp value={work.metric} /></p>
             {work.metricDelta && <p><TrendDelta value={work.metricDelta} /></p>}
