@@ -90,7 +90,7 @@ const copilotRepository = "https://github.com/rizwan-uxd/AI-banking-copilot";
 export const caseStudies: CaseStudy[] = [
   {
     // Story-first rewrite (2026-12-27, proposed): result first, two pivotal moments, then the lesson. Facts come from the
-    // earlier page or the owner's Hajj deck (slides 03 and 04, confirmed 2026-12-27). "What I'd do differently" waits for the owner.
+    // earlier page or the owner's Hajj deck (slides 03 and 04, confirmed 2026-12-27). "What I'd do differently" is the owner's (2026-12-27).
     slug: "hajj-operations-platform",
     title: ["Hajj Enterprise", "Operations Platform"],
     eyebrow: "Enterprise UX · Digital transformation",
@@ -136,7 +136,7 @@ export const caseStudies: CaseStudy[] = [
         outcome: "Two systems work as one workflow, from field entry to the CEO dashboard.",
       },
     ],
-    lessons: {}, // "What I’d do differently" renders under the conclusion once the owner supplies it
+    lessons: { differently: ["Time the report before and after launch, so the 79% is measured, not estimated."] }, // owner, 2026-12-27
     conclusion: { statement: ["The real transformation wasn’t the dashboard.", "It was changing how operational information moved through the organisation, from ground reality to leadership decision."] },
   },
   {
