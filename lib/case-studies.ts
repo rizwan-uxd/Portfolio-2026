@@ -1,7 +1,7 @@
 // Case study pages (/work/<slug>), laid out from Figma 41:6 (desktop) and 43:6 (mobile). The copy and images come
 // from the live site's /work/<slug> pages; the Hajj headings follow the Figma template, which carries the same text.
-// Two rules from the live site's source: the Hajj client is only ever "Leading energy provider in Saudi", and its
-// +25% card metric stays off this page, which says outright that no figures were measured. SecureLine's client stays confidential.
+// Two rules from the live site's source: the Hajj client is only ever "Leading energy provider in KSA", and its
+// headline figure is the owner's deck estimate (2 h to 25 min, 79%, owner 2026-12-27), always labelled estimated. SecureLine's client stays confidential.
 
 import type { CaseIconName } from "@/components/CaseFeatures";
 
@@ -33,13 +33,32 @@ export type Showcase = { label: string; lead: string; points: string[]; dark: Fi
 export type Section = {
   eyebrow: string; title: string;
   body?: Block[];
-  steps?: { label: string; actor?: string; body: string }[];
+  steps?: Step[];
   phones?: Figure[]; // a row of portrait screens
   phonesPaired?: boolean; // each definition gets the phone at its index, label and phone on the left (owner, 2026-11-03)
   showcase?: Showcase[]; // tabbed screens that rotate on their own (owner, 2026-11-04)
   comparisons?: Comparison[]; // shown before figures
   figures?: Figure[];
 };
+// Story-first template (proposed 2026-12-27, not yet reviewed by the owner): lead with the result, then 2 to 3 pivotal
+// moments, then what was learned. A study that sets `moments` renders this way; the rest keep their `sections`.
+export type Step = { label: string; actor?: string; body: string };
+export type Impact = { value: string; label: string; body: string };
+export type Result = {
+  title: string;
+  impact: Impact[]; // 3 cells; values may be qualitative when nothing was measured
+  figures?: Figure[]; // one before/after that proves the change
+  note?: string; // how the impact was measured, or that it wasn't
+};
+export type Flow = { label: string; steps: string[]; validated?: boolean };
+export type MomentKind = "Pivot" | "Roadblock" | "Tradeoff";
+export type Moment = {
+  kind: MomentKind; title: string;
+  situation: string; decision: string; outcome: string;
+  flows?: Flow[]; // drawn in code, e.g. assumed vs validated process
+  figures?: Figure[]; comparisons?: Comparison[];
+};
+export type Lessons = { differently?: string[] }; // the conclusion quote is what was learned
 export type CaseStudy = {
   slug: string;
   title: [string, string]; // 2nd half muted
@@ -54,6 +73,7 @@ export type CaseStudy = {
   prototype?: { src: string; title: string }; // embedded under the meta strip, above the hero (owner, 2026-11-03)
   thumbnail: string; // More works card
   sections: Section[];
+  result?: Result; moments?: Moment[]; lessons?: Lessons; // the story-first template, see above
   conclusion: { statement: [string, string]; rest?: string }; // statement's 2nd half muted
 };
 
@@ -69,120 +89,54 @@ const copilotRepository = "https://github.com/rizwan-uxd/AI-banking-copilot";
 // Each page's More works shows the next two in this order, so every case study is linked from another.
 export const caseStudies: CaseStudy[] = [
   {
+    // Story-first rewrite (2026-12-27, proposed): result first, two pivotal moments, then the lesson. Facts come from the
+    // earlier page or the owner's Hajj deck (slides 03 and 04, confirmed 2026-12-27). "What I'd do differently" is the owner's (2026-12-27).
     slug: "hajj-operations-platform",
     title: ["Hajj Enterprise", "Operations Platform"],
     eyebrow: "Enterprise UX · Digital transformation",
-    subtitle: "From meeting-driven reporting to digital operational intelligence",
+    subtitle: "From fragmented Hajj reporting to live insight for the CEO.",
     summary: "Led the UX transformation of a PowerPoint- and meeting-driven Hajj reporting process into a connected enterprise platform for operational data capture, validation, reporting and executive decision-making.",
     tags: ["Enterprise B2B", "Meeting-driven → digital", "UX Lead, hands-on", "Multi-team, Power BI, legacy data", "Live for 2026 Hajj season"],
     meta: [
-      { label: "Client", value: "Leading energy provider in Saudi" },
+      { label: "Client", value: "Leading energy provider in KSA" },
       { label: "Role", value: "UX Lead + Product Designer" },
       { label: "Duration", value: "4 months" },
-      { label: "Team", value: "2 designers, with PM, Ops, Mecca and development counterparts" },
+      { label: "Team", value: "Led 4 designers, with PM, Ops, Mecca and development counterparts" },
       { label: "Delivery", value: "2026 Hajj season, MVP 3" },
     ],
     hero: { src: `${hajj}/hero-dashboard.png`, w: 3184, h: 1832, alt: "The live power monitoring dashboard for the Hajj period alongside the project-manager data entry platform, showing load, meter connectivity, interruptions, readiness and the projects list." },
     thumbnail: `${hajj}/banner.png`,
-    sections: [
+    sections: [],
+    result: {
+      title: "A live view for the CEO, with an estimated 79% less reporting time",
+      impact: [
+        { value: "79%", label: "Estimated daily reporting time saved", body: "The daily operations report went from about 2 hours to 25 minutes (estimated)." },
+        { value: "Live", label: "Hajj 2026, MVP 3", body: "The CEO sees the operation without waiting for the next deck." },
+        { value: "One trail", label: "Field to executive", body: "Project managers report, the Mecca team approves or sends back, and the history is kept." },
+      ],
+      figures: [{ src: `${hajj}/legacy-vs-digital.png`, w: 3184, h: 1944, alt: "A legacy Arabic project report slide next to the new digital project detail screens that replaced it.", caption: "Before: a daily report that took about 2 hours and passed through people, meetings and decks. After: one digital surface, validated before it is published." }],
+    },
+    moments: [
       {
-        eyebrow: "Overview",
-        title: "Overview",
-        body: [{ type: "text", text: "Led the UX transformation of a PowerPoint- and meeting-driven Hajj reporting process into a connected enterprise platform for operational data capture, validation, reporting and executive decision-making." }],
-      },
-      {
-        eyebrow: "The problem",
-        title: "Operational reality lived in decks and meetings",
-        body: [
-          {
-            type: "list",
-            items: [
-              "Operational status was reported in PowerPoint decks, assembled by hand.",
-              "Each department reported in its own structure and its own terminology.",
-              "Progress was reviewed in physical meetings, on the meeting’s schedule.",
-              "Information arrived fragmented and inconsistent across sources.",
-              "There was no digital view of consumption, outages, overloads or readiness.",
-            ],
-          },
-          { type: "text", muted: true, text: "What the organisation needed was a single path: capture reality on the ground, validate it, publish it digitally, and put timely information in front of leadership while there was still time to act." },
-        ],
-        figures: [{ src: `${hajj}/legacy-vs-digital.png`, w: 3184, h: 1944, alt: "A legacy Arabic project report slide next to the new digital project detail screens that replaced it.", caption: "The legacy reporting artefact, and the digital surface that replaced it." }],
-      },
-      {
-        eyebrow: "Approach & key decision",
-        title: "Getting the governance model right before designing on top of it",
-        body: [{
-          type: "definitions",
-          items: [
-            { label: "Role", body: "UX Lead, hands-on throughout: discovery, data and KPI analysis, information architecture, flows, hi-fi UI, developer handoff and QA. I led two designers on the engagement." },
-            { label: "Challenge", body: "Information was fragmented, inconsistently structured, and rarely tied to a clear action. Source reports were in Arabic and translated for the design work, with terminology verified against native speakers before it entered the interface." },
-            { label: "Governance decision", highlight: true, body: "The initial assumption was that Mecca users would correct project data directly. The validated model inverted it: the project manager reports reality, the Mecca team reviews, and then either approves and publishes or sends it back for revision. Catching this before the downstream design was built kept the approval trail, the states and the entire data-entry surface aligned with how the organisation actually works. It was the single clearest UX-leadership moment on the project." },
-          ],
-        }],
-        figures: [{ src: `${hajj}/governance-flow.png`, w: 3344, h: 1360, alt: "The initial information architecture next to the structure confirmed in the users and stakeholder workshop sessions.", caption: "Initial understanding, and the structure confirmed in workshop." }],
-      },
-      {
-        eyebrow: "The workflow",
-        title: "Capture → Validate → Publish → Decide",
-        steps: [
-          { label: "Capture", actor: "Project manager", body: "Reports ground reality against their own projects, in a structured entry flow rather than a deck." },
-          { label: "Validate", actor: "Mecca team", body: "Reviews each submission and either approves it or sends it back for revision, with the trail preserved." },
-          { label: "Publish", actor: "The platform", body: "Approved information moves into structured digital reporting instead of a scheduled review meeting." },
-          { label: "Decide", actor: "CEO & operations", body: "Read readiness, load, interruptions and risk from a shared view, and act on them in the same cycle." },
-        ],
-        figures: [{ src: `${hajj}/flow-composite.png`, w: 3392, h: 1792, alt: "Requirements and operational understanding on the left, and the confirmed PM-to-Mecca-team approval workflow diagram on the right.", caption: "The four stages as one connected approval workflow." }],
-      },
-      {
-        eyebrow: "Execution & constraints",
-        title: "Two surfaces, one vocabulary, inside a fixed data model",
-        body: [{
-          type: "definitions",
-          items: [
-            { label: "Data-entry platform", body: "A separate product surface, deliberately not part of the CEO portal: login → project list → add or update → approval → reporting. Keeping it separate meant the people reporting reality were never designing around an executive’s view of it." },
-            { label: "States as reusable patterns", body: "On Track, Delayed, Completed Early, Completed Late and Not Started, plus empty and no-result, validation, error, approval and send-back. These were authored as reusable patterns rather than one-off screens, so the same vocabulary carries across the whole workflow." },
-            { label: "Constraints navigated", body: "Power BI’s chart limitations meant investigating which visualisation patterns were actually supported and adapting the information design around what was feasible. The underlying data model could not be changed, so I designed around it, restructuring how information was surfaced without touching the source structure." },
-            { label: "The Hajj operating cycle", body: "The same dashboard was designed to shift focus across pre, during and post Hajj: readiness before, live operations during, and learning after." },
-          ],
-        }],
-        comparisons: [
-          {
-            title: "New project entry",
-            before: { src: `${hajj}/compare/entry-wireframe.png`, w: 1241, h: 700, alt: "Wireframe of the data-entry platform's new project entry form, on the project info step." },
-            after: { src: `${hajj}/compare/entry-ui.png`, w: 1241, h: 700, alt: "Final UI of the new project entry form, on the project info step." },
-          },
-          {
-            title: "Mecca users review screen",
-            before: { src: `${hajj}/compare/review-wireframe.png`, w: 1194, h: 672, alt: "Wireframe of the Mecca review screen: the projects table with a project's details open in a side panel." },
-            after: { src: `${hajj}/compare/review-ui.png`, w: 1194, h: 672, alt: "Final UI of the Mecca review screen, with the project details panel and the approve and publish action." },
-            caption: "Data-entry platform: entry and review, wireframe to final UI.",
-          },
-        ],
-        figures: [
-          { src: `${hajj}/phase-dashboards.png`, w: 2176, h: 816, alt: "The during-Hajj live operations dashboard next to the pre-Hajj readiness dashboard, showing the same surface with different priorities.", caption: "One dashboard, two phases of the cycle: live operations and readiness." },
+        kind: "Pivot",
+        title: "We corrected the operating model before building the wrong system",
+        situation: "The brief assumed a reporting chain from supervisors through project managers and department heads, with the Mecca team updating the data at the end.",
+        decision: "I tested that model in users and stakeholder workshops before designing on it. The validated model is shorter: project managers capture, the Mecca team validates, the platform publishes.",
+        outcome: "Caught before downstream design began, so the approval trail, states and data-entry surface match how the organisation actually works.",
+        flows: [
+          { label: "Assumed", steps: ["Supervisors", "Project manager", "Department heads", "Mecca team updates"] },
+          { label: "Validated", steps: ["Project manager captures", "Mecca team validates", "Platform publishes", "CEO and operations decide"], validated: true },
         ],
       },
       {
-        eyebrow: "Delivery & outcome",
-        title: "A connected ecosystem, live for the 2026 Hajj season",
-        body: [
-          { type: "text", text: "The PowerPoint-and-meeting reporting process was replaced by a connected capture → validate → report → decide ecosystem, live for the 2026 Hajj season at MVP 3." },
-          { type: "text", muted: true, text: "The change is qualitative and stated as such: leadership moved from periodic visibility that arrived with the next deck to continuous digital visibility of the same operation. No adoption, time-saving or performance figures were measured, so none are claimed." },
-        ],
-        comparisons: [
-          {
-            title: "CEO during dashboard",
-            before: { src: `${hajj}/compare/ceo-wireframe.png`, w: 1243, h: 779, alt: "Wireframe of the CEO dashboard: readiness index, project and maintenance summaries, site map, risks and safety reports." },
-            after: { src: `${hajj}/compare/ceo-ui.png`, w: 1243, h: 779, alt: "Delivered UI of the CEO dashboard, with the readiness index, projects at risk, site distribution and drill test countdown." },
-          },
-          {
-            title: "Data entry landing page, PM users",
-            before: { src: `${hajj}/compare/pm-wireframe.png`, w: 1261, h: 691, alt: "Wireframe of the project-manager data-entry landing page with the my projects table." },
-            after: { src: `${hajj}/compare/pm-ui.png`, w: 1261, h: 691, alt: "Delivered UI of the project-manager data-entry landing page with the my projects table." },
-            caption: "Both surfaces, from wireframe to delivered interface.",
-          },
-        ],
+        kind: "Roadblock",
+        title: "Two systems that couldn’t become one",
+        situation: "Technical and database constraints kept the Power BI dashboard and the HTML data-entry form as separate systems. Power BI’s charts are limited, and the source reports were in Arabic.",
+        decision: "I linked the two as one workflow through shared statuses, approvals and language, and designed within the charts Power BI supports. Terminology was checked with native speakers.",
+        outcome: "Two systems work as one workflow, from field entry to the CEO dashboard.",
       },
     ],
+    lessons: { differently: ["Time the report before and after launch, so the 79% is measured, not estimated."] }, // owner, 2026-12-27
     conclusion: { statement: ["The real transformation wasn’t the dashboard.", "It was changing how operational information moved through the organisation, from ground reality to leadership decision."] },
   },
   {
@@ -823,6 +777,15 @@ export const caseStudySection = {
   readCase: "Read case study",
   prototypeLabel: "Try the live prototype", // our UI labels for the embed, not from the live site
   prototypeOpen: "Open in a new tab",
+  // Story-first template labels (ours, not from the live site; proposed 2026-12-27)
+  result: "The result",
+  moments: "Pivotal moments",
+  momentsTitle: "The decisions that shaped it",
+  situation: "The situation",
+  decision: "What I did",
+  outcome: "What it changed",
+  learned: "What I learned",
+  differently: "What I’d do differently",
 };
 
 export const getCaseStudy = (slug: string) => caseStudies.find((study) => study.slug === slug);

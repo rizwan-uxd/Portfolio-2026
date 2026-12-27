@@ -4,7 +4,7 @@ import { CompareSlider } from "@/components/CompareSlider";
 import { DottedArrow } from "@/components/DottedArrow";
 import { ScreenShowcase } from "@/components/ScreenShowcase";
 import { FeatureCards, FeatureList, IconGrid } from "@/components/CaseFeatures";
-import { caseStudySection, nextCaseStudies, type Block, type CaseStudy as Study, type Definition, type Figure, type Section } from "@/lib/case-studies";
+import { caseStudySection, nextCaseStudies, type Block, type CaseStudy as Study, type Comparison, type Definition, type Figure, type Flow, type Moment, type Result, type Section, type Step } from "@/lib/case-studies";
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
 const fullWidth = "(min-width: 1214px) 1116px, 100vw";
@@ -105,6 +105,123 @@ function PairedRows({ items, phones }: { items: Definition[]; phones: Figure[] }
   );
 }
 
+function Steps({ steps }: { steps: Step[] }) {
+  return (
+    <ol className={`grid grid-cols-1 overflow-clip rounded-lg border border-hairline ${steps.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      {steps.map((step, i) => (
+        <li key={step.label} className="flex flex-col gap-3 border-hairline bg-card px-4 py-6 not-first:border-t lg:gap-4 lg:p-6 lg:not-first:border-l lg:not-first:border-t-0">
+          <p className="micro text-muted-foreground"><span className="text-brand">{number(i)}</span>{step.actor && ` · ${step.actor}`}</p>
+          <p className="title">{step.label}</p>
+          <p className="text-muted-foreground">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Comparisons first, then figures, each full width with its caption.
+function Visuals({ comparisons, figures }: { comparisons?: Comparison[]; figures?: Figure[] }) {
+  return (
+    <>
+      {comparisons?.map((comparison) => (
+        <figure key={comparison.after.src} className="flex flex-col gap-4 lg:gap-3 lg:px-12 lg:pb-8 lg:pt-4">
+          <CompareSlider comparison={comparison} />
+          {comparison.caption && <figcaption><Caption>{comparison.caption}</Caption></figcaption>}
+        </figure>
+      ))}
+      {figures?.map((figure) => (
+        <figure key={figure.src} className="flex flex-col gap-4 lg:gap-3 lg:px-12 lg:pb-8 lg:pt-4">
+          <Picture figure={figure} />
+          {figure.caption && <figcaption><Caption>{figure.caption}</Caption></figcaption>}
+        </figure>
+      ))}
+    </>
+  );
+}
+
+function SectionHead({ index, eyebrow, title, wide }: { index: number; eyebrow: string; title: string; wide?: boolean }) {
+  return (
+    <div className={`flex flex-col gap-4 ${wide ? "lg:flex-1" : "lg:w-[var(--case-rail-w)] lg:shrink-0"}`}>
+      <p className="micro text-muted-foreground"><span className="text-brand">{number(index)}</span> · {eyebrow}</p>
+      <h2 className="title">{title}</h2>
+    </div>
+  );
+}
+
+// Story-first template (proposed 2026-12-27): 1. the result, 2. two or three pivotal moments, 3. what was learned.
+function ResultView({ result }: { result: Result }) {
+  return (
+    <section className="flex flex-col gap-6 border-t border-hairline px-4 py-12 lg:gap-0 lg:p-0">
+      <div className="lg:px-12 lg:pb-8 lg:pt-16"><SectionHead index={0} eyebrow={caseStudySection.result} title={result.title} wide /></div>
+      <div className="lg:px-12 lg:pb-8 lg:pt-4">
+        <ul className="grid grid-cols-1 overflow-clip rounded-lg border border-hairline lg:grid-cols-3">
+          {result.impact.map((item) => (
+            <li key={item.label} className="flex flex-col gap-2 border-hairline bg-card px-4 py-6 not-first:border-t lg:gap-3 lg:p-6 lg:not-first:border-l lg:not-first:border-t-0">
+              <p className="display">{item.value}</p>
+              <p className="micro text-brand">{item.label}</p>
+              <p className="text-muted-foreground">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Visuals figures={result.figures} />
+      {result.note && <p className="micro text-muted-foreground lg:px-12 lg:pb-12 lg:pt-4">{result.note}</p>}
+    </section>
+  );
+}
+
+// Process rows drawn in code (Hajj assumed vs validated, from the owner's deck): label, then steps joined by arrows.
+function Flows({ flows }: { flows: Flow[] }) {
+  return (
+    <div className="flex flex-col gap-4 rounded-lg border border-hairline bg-card p-4 lg:mx-12 lg:mb-8 lg:mt-4 lg:gap-6 lg:p-8">
+      {flows.map((flow) => (
+        <div key={flow.label} className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+          <p className={`micro w-24 shrink-0 ${flow.validated ? "text-brand" : "text-muted-foreground"}`}>{flow.label}</p>
+          <ol className="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-3">
+            {flow.steps.map((step, i) => (
+              <li key={step} className="flex items-center gap-2 lg:gap-3">
+                {i > 0 && <span aria-hidden className={`hidden lg:inline ${flow.validated ? "text-brand" : "text-muted-foreground"}`}>→</span>}
+                <span className={`rounded-md border px-3 py-2 ${flow.validated ? (i === flow.steps.length - 1 ? "border-brand bg-brand text-brand-foreground" : "border-brand/60") : "border-hairline text-muted-foreground line-through decoration-muted-foreground/50"}`}>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MomentsView({ moments }: { moments: Moment[] }) {
+  return (
+    <section className="flex flex-col border-t border-hairline">
+      <div className="px-4 pt-12 lg:px-12 lg:pt-16"><SectionHead index={1} eyebrow={caseStudySection.moments} title={caseStudySection.momentsTitle} wide /></div>
+      {moments.map((moment, i) => (
+        <article key={moment.title} className="flex flex-col gap-6 px-4 py-12 not-first:border-t not-first:border-hairline lg:gap-0 lg:p-0 lg:not-first:border-t-0">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-12 lg:px-12 lg:pb-8 lg:pt-12">
+            <div className="flex flex-col items-start gap-4 lg:w-[var(--case-rail-w)] lg:shrink-0">
+              <p className="micro flex items-center gap-3 text-muted-foreground">
+                <span className="text-brand">{number(i)}</span>
+                <span className="rounded-full border border-brand/60 px-3 py-1 text-brand">{moment.kind}</span>
+              </p>
+              <h3 className="subtitle">{moment.title}</h3>
+            </div>
+            <dl className="flex min-w-0 flex-col gap-4 lg:flex-1 lg:gap-6">
+              {([[caseStudySection.situation, moment.situation], [caseStudySection.decision, moment.decision], [caseStudySection.outcome, moment.outcome]] as const).map(([label, body], j) => (
+                <div key={label} className="flex flex-col gap-2 border-hairline not-first:border-t not-first:pt-4 lg:not-first:pt-6">
+                  <dt className={`micro ${j === 2 ? "text-brand" : "text-muted-foreground"}`}>{label}</dt>
+                  <dd className={j === 2 ? undefined : "text-muted-foreground"}>{body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          {moment.flows && <Flows flows={moment.flows} />}
+          <Visuals comparisons={moment.comparisons} figures={moment.figures} />
+        </article>
+      ))}
+    </section>
+  );
+}
+
 function SectionView({ section, index }: { section: Section; index: number }) {
   // Paired sections lift their definitions block out of the body and give each item its phone, in order.
   const paired = section.phonesPaired && section.phones ? section.body?.find((b) => b.type === "definitions") : undefined;
@@ -131,15 +248,7 @@ function SectionView({ section, index }: { section: Section; index: number }) {
       {paired?.type === "definitions" && <PairedRows items={paired.items} phones={section.phones!} />}
       {section.steps && (
         <div className="lg:px-12 lg:pb-8 lg:pt-4">
-          <ol className={`grid grid-cols-1 overflow-clip rounded-lg border border-hairline ${section.steps.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-            {section.steps.map((step, i) => (
-              <li key={step.label} className="flex flex-col gap-3 border-hairline bg-card px-4 py-6 not-first:border-t lg:gap-4 lg:p-6 lg:not-first:border-l lg:not-first:border-t-0">
-                <p className="micro text-muted-foreground"><span className="text-brand">{number(i)}</span>{step.actor && ` · ${step.actor}`}</p>
-                <p className="title">{step.label}</p>
-                <p className="text-muted-foreground">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <Steps steps={section.steps} />
         </div>
       )}
       {section.showcase && (
@@ -152,18 +261,7 @@ function SectionView({ section, index }: { section: Section; index: number }) {
           <Phones phones={section.phones} />
         </div>
       )}
-      {section.comparisons?.map((comparison) => (
-        <figure key={comparison.after.src} className="flex flex-col gap-4 lg:gap-3 lg:px-12 lg:pb-8 lg:pt-4">
-          <CompareSlider comparison={comparison} />
-          {comparison.caption && <figcaption><Caption>{comparison.caption}</Caption></figcaption>}
-        </figure>
-      ))}
-      {section.figures?.map((figure) => (
-        <figure key={figure.src} className="flex flex-col gap-4 lg:gap-3 lg:px-12 lg:pb-8 lg:pt-4">
-          <Picture figure={figure} />
-          {figure.caption && <figcaption><Caption>{figure.caption}</Caption></figcaption>}
-        </figure>
-      ))}
+      <Visuals comparisons={section.comparisons} figures={section.figures} />
     </section>
   );
 }
@@ -256,6 +354,8 @@ export function CaseStudy({ study }: { study: Study }) {
         {study.heroPhones && <Phones phones={study.heroPhones} priority />}
       </div>
 
+      {study.result && <ResultView result={study.result} />}
+      {study.moments && <MomentsView moments={study.moments} />}
       {study.sections.map((section, i) => <SectionView key={section.eyebrow} section={section} index={i} />)}
 
       {/* Conclusion as a framed quote on a dot grid, brand squares on the corners, after 21st.dev's dot-pattern quote by designali-in (owner, 2026-11-04). */}
@@ -266,11 +366,19 @@ export function CaseStudy({ study }: { study: Study }) {
             <span key={corner} aria-hidden className={`absolute size-3 bg-brand ${corner}`} />
           ))}
           <div className="relative flex flex-col gap-4 px-6 py-10 lg:gap-8 lg:px-16 lg:py-20">
-            <p className="micro text-brand">{caseStudySection.conclusion}</p>
+            <p className="micro text-brand">{study.lessons ? caseStudySection.learned : caseStudySection.conclusion}</p>
             <blockquote className="case-statement">
               <span>“{study.conclusion.statement[0]}</span> <span className="font-light text-muted-foreground">{study.conclusion.statement[1]}”</span>
             </blockquote>
             {study.conclusion.rest && <p className="max-w-[var(--case-subtitle-w)] text-muted-foreground">{study.conclusion.rest}</p>}
+            {study.lessons?.differently?.length ? (
+              <div className="flex flex-col gap-3 border-t border-hairline pt-6 lg:pt-8">
+                <p className="micro text-brand">{caseStudySection.differently}</p>
+                <ul className="flex max-w-[var(--case-subtitle-w)] list-disc flex-col gap-2 pl-5 text-muted-foreground marker:text-brand">
+                  {study.lessons.differently.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
