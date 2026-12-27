@@ -50,25 +50,28 @@ function StoryCard({ work }: { work: Work }) {
   );
 }
 
+// Headings start at the same height under the icon in every square; spare space falls at the bottom (owner, 2026-12-27).
+// A work with a metricNote gets a double-width metric card with the note under its label (Option A, owner 2026-12-27).
 function Squares({ work }: { work: Work }) {
   const square = "works-fig works-square flex flex-col gap-3 rounded-xl border border-hairline bg-card p-6";
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div className={square}>
+      <div className={`${square}${work.metricNote ? " sm:col-span-2" : ""}`}>
         <WorkIcon name="trending-up" />
-        <p className="subtitle mt-auto pt-6">{worksSection.metricLabel}</p>
+        {work.metricNote ? <p className="micro pt-6 text-muted-foreground">{worksSection.metricLabel}</p> : <p className="subtitle pt-6">{worksSection.metricLabel}</p>}
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-3">
             <p className="headline works-metric text-brand"><CountUp value={work.metric} /></p>
             {work.metricDelta && <p><TrendDelta value={work.metricDelta} /></p>}
           </div>
-          <p className="text-muted-foreground">{work.metricLabel}</p>
+          <p className={work.metricNote ? "subtitle" : "text-muted-foreground"}>{work.metricLabel}</p>
         </div>
+        {work.metricNote && <p className="text-muted-foreground">{work.metricNote}</p>}
       </div>
       {(workHighlights[work.slug] ?? []).map((item) => (
         <div key={item.label} className={square}>
           <WorkIcon name={item.icon} />
-          <p className="subtitle mt-auto pt-6">{item.label}</p>
+          <p className="subtitle pt-6">{item.label}</p>
           <p className="text-muted-foreground">{item.body}</p>
         </div>
       ))}

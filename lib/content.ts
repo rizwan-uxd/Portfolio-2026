@@ -47,6 +47,7 @@ export type WorkScreen = { src: string; w: number; h: number; alt: string };
 export type Work = {
   slug: string; title: string; metric: string; metricLabel: string; chip: string; client?: string; year?: string; summary: string;
   metricDelta?: string; // the change behind the metric, shown beside it and counted up with it (owner, 2026-11-04)
+  metricNote?: string; // one line explaining the metric; when set, the metric card spans two columns (owner, 2026-12-27, Option A)
   overview: string[]; facts: { label: string; value: string }[];
   initialScreens: number; // how many show before "Show the other screens"
   screens: WorkScreen[];
@@ -59,6 +60,7 @@ export const works: Work[] = [
     title: "Hajj Enterprise Operations Platform",
     metric: "79%",
     metricLabel: "Estimated reporting time saved",
+    metricNote: "About 2 hours to 25 minutes for the daily operations report.",
     chip: "Enterprise UX",
     summary: "Led the UX transformation of a PowerPoint- and meeting-driven Hajj reporting process into a connected enterprise platform for operational data capture, validation, reporting and executive decision-making.",
     overview: [
