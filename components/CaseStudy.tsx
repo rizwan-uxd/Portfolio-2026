@@ -4,7 +4,7 @@ import { CompareSlider } from "@/components/CompareSlider";
 import { DottedArrow } from "@/components/DottedArrow";
 import { ScreenShowcase } from "@/components/ScreenShowcase";
 import { FeatureCards, FeatureList, IconGrid } from "@/components/CaseFeatures";
-import { caseStudySection, nextCaseStudies, type Block, type CaseStudy as Study, type Comparison, type Definition, type Figure, type Moment, type Result, type Section, type Step } from "@/lib/case-studies";
+import { caseStudySection, nextCaseStudies, type Block, type CaseStudy as Study, type Comparison, type Definition, type Figure, type Flow, type Moment, type Result, type Section, type Step } from "@/lib/case-studies";
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
 const fullWidth = "(min-width: 1214px) 1116px, 100vw";
@@ -170,6 +170,27 @@ function ResultView({ result }: { result: Result }) {
   );
 }
 
+// Process rows drawn in code (Hajj assumed vs validated, from the owner's deck): label, then steps joined by arrows.
+function Flows({ flows }: { flows: Flow[] }) {
+  return (
+    <div className="flex flex-col gap-4 rounded-lg border border-hairline bg-card p-4 lg:mx-12 lg:mb-8 lg:mt-4 lg:gap-6 lg:p-8">
+      {flows.map((flow) => (
+        <div key={flow.label} className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+          <p className={`micro w-24 shrink-0 ${flow.validated ? "text-brand" : "text-muted-foreground"}`}>{flow.label}</p>
+          <ol className="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-3">
+            {flow.steps.map((step, i) => (
+              <li key={step} className="flex items-center gap-2 lg:gap-3">
+                {i > 0 && <span aria-hidden className={`hidden lg:inline ${flow.validated ? "text-brand" : "text-muted-foreground"}`}>→</span>}
+                <span className={`rounded-md border px-3 py-2 ${flow.validated ? (i === flow.steps.length - 1 ? "border-brand bg-brand text-brand-foreground" : "border-brand/60") : "border-hairline text-muted-foreground line-through decoration-muted-foreground/50"}`}>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function MomentsView({ moments }: { moments: Moment[] }) {
   return (
     <section className="flex flex-col border-t border-hairline">
@@ -193,6 +214,7 @@ function MomentsView({ moments }: { moments: Moment[] }) {
               ))}
             </dl>
           </div>
+          {moment.flows && <Flows flows={moment.flows} />}
           <Visuals comparisons={moment.comparisons} figures={moment.figures} />
         </article>
       ))}

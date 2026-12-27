@@ -57,8 +57,8 @@ export const works: Work[] = [
   {
     slug: "hajj-operations-platform",
     title: "Hajj Enterprise Operations Platform",
-    metric: "+25%",
-    metricLabel: "Efficiency gain",
+    metric: "79%",
+    metricLabel: "Estimated reporting time saved",
     chip: "Enterprise UX",
     summary: "Led the UX transformation of a PowerPoint- and meeting-driven Hajj reporting process into a connected enterprise platform for operational data capture, validation, reporting and executive decision-making.",
     overview: [
@@ -75,7 +75,7 @@ export const works: Work[] = [
       },
       {
         label: "Team",
-        value: "2 designers, with PM, Ops, Mecca and development counterparts"
+        value: "Led 4 designers, with PM, Ops, Mecca and development counterparts"
       },
       {
         label: "Delivery",
@@ -133,7 +133,7 @@ export const works: Work[] = [
         alt: "Wireframes for the CEO dashboard and the project-manager data-entry landing page, each alongside the delivered UI design."
       }
     ],
-    client: "Leading energy provider in Saudi",
+    client: "Leading energy provider in KSA",
     year: "2026"
   },
   {
@@ -486,7 +486,7 @@ export const graphSection = {
   ] as const,
   tour: [
     { node: "rizwan", title: "Everything connects to one career", body: "15+ years across fintech, enterprise and government. Each point on the sphere is a company, project, skill, tool or result from it." },
-    { node: "hajj-platform", title: "Hajj operations platform", body: "A PowerPoint- and meeting-driven reporting process became a connected enterprise platform, with a 25% efficiency gain." },
+    { node: "hajj-platform", title: "Hajj operations platform", body: "A PowerPoint- and meeting-driven reporting process became a connected enterprise platform, cutting the daily operations report from about 2 hours to 25 minutes (estimated)." },
     { node: "ai-copilot", title: "AI Banking Copilot", body: "An intent-driven banking copilot, from concept to a working React Native prototype in 3 days with Claude Code and Cursor." },
     { node: "dubainow", title: "DubaiNow", body: "A design system for a large-scale government app carried 57 services in a year to a 70% CSAT score, and won an ICXA award in 2020." },
     { node: "secure-comms", title: "Secure Communication App", body: "A scalable design system with reusable components saved 3 months of development time." },
