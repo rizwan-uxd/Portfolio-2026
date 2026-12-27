@@ -107,3 +107,4 @@ Open:
 - The metric square has no "Impact" label on any project (owner, 2026-12-27): icon, then the number, then its label.
 - Every project uses the wide metric card with two highlights (owner, 2026-12-27). Notes: DubaiNow "Across the redesigned services, against a 60% target"; SecureLine "One design system served two product lines"; Emirates Islamic "weekly average by sprint 20, beating the 50% target". Dropped highlights: DubaiNow Design Workshop, SecureLine Design system (the note covers it), Emirates Islamic Customer-requested features.
 - Every tile's text, the metric card included, sits at the bottom of the card, with the icon at the top (owner, 2026-12-27). This supersedes headings aligned at the top.
+- Hajj home card: the Delivery fact (2026 Hajj season, MVP 3) is removed; the case study meta keeps it (owner, 2026-12-27).
