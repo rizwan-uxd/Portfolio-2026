@@ -18,8 +18,8 @@ import { ScrollTop } from "@/components/ScrollTop";
 import { person, socialPreview } from "@/lib/content";
 import { previewImage } from "@/lib/site";
 
-// Home title and description from the owner's local copy, 2026-11-04.
-const role = "Senior UX/Product Designer";
+// Home title and description from the owner's local copy, 2026-11-04. Role changed to "Senior Product Designer" (owner, 2026-12-28).
+const role = "Senior Product Designer";
 const title = `${person.name} | ${role} in Dubai`;
 const description = `Dubai-based ${role.toLowerCase()} with 15+ years designing banking, government and enterprise platforms.`;
 

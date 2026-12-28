@@ -19,6 +19,7 @@ Values live in `app/tokens.css` (copied from Figma variables; prefer `get_variab
 - Cards: `bg-card border border-border rounded-lg`.
 - Buttons: lime fill (`bg-brand text-brand-foreground rounded-btn h-10 label`), ghost (hairline border), outline-brand (graph Trace). Header Linkedin is an outlined pill with soft lime glow.
 - Headline pattern: first part foreground, remainder `text-muted-foreground`. Hero's muted part starts at "create" on desktop and at "that" on mobile, as in frames `2:2` and `27:5`.
+- Hero copy (owner, 2026-12-28): headline "I design for how work really happens, not how the brief describes it.", muted from "not" at every width. Subline "Senior Product Designer with 15+ years across banking, government and enterprise. I uncover the systems, workflows and decisions behind complex problems, and use them to shape product direction." The AI sentence is dropped from the hero. The home page title and description say "Senior Product Designer" instead of "Senior UX/Product Designer".
 
 ## Responsive decisions (owner, 2026-10-30)
 - Desktop is 1440 in Figma. Mobile frame `27:5` (390) also exists. Tablet (768) is not designed: follow Codex behaviour and ask before inventing.
