@@ -24,9 +24,9 @@ export const offClock = {
 
 export const hero = {
   intro: { greeting: "Hi", lead: "I'm Mohammed Rizwan from", place: "Dubai" },
-  headline: ["I design for how work really happens, ", "not how the brief describes it."], // owner, 2026-12-28; second half is muted
+  headline: ["I turn business complexity ", "into clear, usable products."], // owner, 2026-12-28; second half is muted
   subline:
-    "Senior Product Designer with 15+ years across banking, government and enterprise. I uncover the systems, workflows and decisions behind complex problems, and use them to shape product direction.", // owner, 2026-12-28; replaces the AI sentence
+    "Senior Product Designer with 15+ years shaping digital products across banking, government and enterprise.", // owner, 2026-12-28; replaces the AI sentence
   cta: "Book a meeting", // owner, 2026-11-03 (was "Let's connect"), same as the contact CTA
 };
 
