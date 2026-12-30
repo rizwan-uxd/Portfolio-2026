@@ -48,6 +48,7 @@ export type Result = {
   title: string;
   impact: Impact[]; // 3 cells; values may be qualitative when nothing was measured
   figures?: Figure[]; // one before/after that proves the change
+  comparisons?: Comparison[]; // or a before/after slider
   note?: string; // how the impact was measured, or that it wasn't
 };
 export type Flow = { label: string; steps: string[]; validated?: boolean };
@@ -316,8 +317,11 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    // Rebuilt 2026-11-03 from the owner's PDF portfolio (case study 03), the source of truth for every figure here, plus the
-    // owner's Behance projects "Dubainow Design system" and "Dubainow Report accident". The owner designed the system alone.
+    // Story-first rewrite (owner, 2026-12-30), same template as Hajj: result, two pivotal moments, what was learned.
+    // Figures follow the owner's PDF portfolio (DubaiNow outcomes slide) and the owner's answers of 2026-12-30: 28 new services
+    // (target 20), 29 enhanced (target 22), CSAT 70% on the redesigned services (target 60%, the earlier CSAT is unknown), ICXA
+    // Gold 2020 for the app. The drop-off objective had no result and is removed. The system was built by a team of two, with the
+    // owner as one of the leads (supersedes "designed alone", 2026-11-03). The moments, lesson and "differently" are the owner's words.
     slug: "dubainow-mobile-app",
     title: ["DubaiNow", "Mobile App"],
     eyebrow: "Product design · Government sector",
@@ -325,181 +329,53 @@ export const caseStudies: CaseStudy[] = [
     summary: "Built the DubaiNow design system and used it to deliver 28 new and 29 enhanced government services in a year, lifting CSAT to 70%.",
     tags: ["Government B2C", "115+ services", "Design system", "iOS + Android", "Paperless strategy"],
     meta: [
-      { label: "Client", value: "Digital Dubai government" },
+      { label: "Client", value: "Digital Dubai Government" },
       { label: "Role", value: "Customer Experience Designer" },
+      { label: "Team", value: "Co-led the design system in a team of two" },
       { label: "Timeline", value: "Design system 4 months, services 8 months" },
-      { label: "Results", value: "57 services in a year, CSAT 70%" },
+      { label: "Scope", value: "115+ government services in one app" },
     ],
     // The artwork has far more empty margin above and below than at the sides, so the live site trims it to this ratio.
     hero: { src: `${dubai}/banner.png`, w: 2400, h: 1976, alt: "DubaiNow Mobile App", aspect: "2400 / 1300" },
     thumbnail: `${dubai}/banner.png`,
-    sections: [
+    sections: [],
+    result: {
+      title: "Services that feel like one app, with 70% satisfaction",
+      impact: [
+        { value: "57", label: "Services in a year", body: "28 new services against a target of 20, and 29 existing services redesigned against a target of 22, all on the new design system." },
+        { value: "70%", label: "CSAT", body: "On the redesigned services, against a 60% target." },
+        { value: "Gold", label: "ICXA Awards 2020", body: "The DubaiNow app, for “Customer at heart of everything.”" },
+      ],
+      comparisons: [{
+        title: "Get Residency, before and after",
+        labels: ["Before", "After"],
+        before: { src: `${dubai}/residency-before.png`, w: 1600, h: 1040, alt: "The old Get Residency service: an orange-headed steps list, a sponsor form and a passport details form." },
+        after: { src: `${dubai}/residency-after.png`, w: 1600, h: 1040, alt: "The redesigned Get Residency service on the design system: step cards with cost and duration, application details and passport details." },
+        caption: "Before: each service had its own flows and components. After: the same steps, costs and fields on shared system components.",
+      }],
+    },
+    moments: [
       {
-        eyebrow: "Overview",
-        title: "One app for 115+ government services",
-        body: [
-          { type: "text", text: "DubaiNow is the only Dubai Government app for city services, giving residents access to 115+ government services, from bills and residency to police and driving. It is part of Dubai’s paperless strategy, which moves every government service into the app." },
-          { type: "text", muted: true, text: "As Customer Experience Designer I created the app’s design system, then designed services on it from concept to release and tracked how they performed." },
-        ],
-        figures: [{ src: `${dubai}/services-home.png`, w: 1788, h: 1140, alt: "The DubaiNow home screen with its service categories, next to the Police category with the Report Accident service.", caption: "115+ services, grouped by category." }],
-      },
-      {
-        eyebrow: "The problem",
-        title: "Inconsistent services, and a paperless deadline",
-        body: [
-          { type: "text", text: "Users found the services inconsistent and confusing. Page flows changed from one service to the next, which frustrated people, raised drop-off and lowered satisfaction scores." },
-          {
-            type: "list",
-            items: [
-              "Components were only partly reusable, and developers working in silos gave them their own behaviours.",
-              "Developers had limited time to build reusable components, so new services kept reusing legacy designs.",
-              "The paperless strategy needed new services in the app within months, leaving little time for research.",
-            ],
-          },
-          {
-            type: "definitions",
-            items: [
-              { label: "Objective 1", body: "Reduce the drop-off rate by at least 30% within 6 months." },
-              { label: "Objective 2", body: "Redesign all 22 existing services on the new design system, to fix inconsistency and improve CSAT within 6 months." },
-              { label: "Objective 3", body: "Bring at least 20 new services into the app within 8 months, as part of the paperless strategy." },
-            ],
-          },
-        ],
-      },
-      {
-        eyebrow: "Research",
-        title: "Analytics, app store feedback and personas",
-        body: [{
-          type: "definitions",
-          items: [
-            { label: "Stakeholder workshops", body: "To understand the requirements of the new services." },
-            { label: "Data analysis", body: "Firebase analytics on the previous app, to see how people used it and where they dropped off." },
-            { label: "Secondary research", body: "App store feedback, and CSAT scores with feedback from the customer experience team." },
-            { label: "Personas", body: "Built from the analytics and app store reviews, segmented by usage, to keep the target users in view." },
-            { label: "Competitor analysis", body: "Popular design systems, Apple’s Human Interface Guidelines and Material Design, since the app is native." },
-          ],
-        }],
-        figures: [{ src: `${dubai}/detail-1.png`, w: 1600, h: 1200, alt: "Persona profiling: a table of users segmented by usage, the Emirati father persona card, and his service usage from analytics.", caption: "Personas segmented by real usage data." }],
-      },
-      {
-        eyebrow: "Part 1 · The design system",
-        title: "A shared system before more services",
-        body: [
-          { type: "text", text: "A reusable design system gives every squad the same components, so users get one consistent experience across services. Designers spend less time per service, and developers reuse most of what they build." },
-          { type: "text", muted: true, text: "Brand workshops with stakeholders set the style as elegant, classy and modern. Typography is native, SF Pro on iOS and Roboto on Android, on an 8pt grid, with four icon families: category, microapp, microapp badge and contextual." },
-        ],
-        steps: [
-          { label: "Research & audit", body: "An inventory of existing components, reusable and not, and of the best design systems." },
-          { label: "Foundations", body: "Colour, type, scale, grid, icons and voice, defined from the new brand identity." },
-          { label: "Components", body: "Built the 20% of components that cover 80% of the UI first, then the rest." },
-          { label: "Documentation", body: "Behaviour, specs and Zeplin links in Confluence for the whole team." },
-        ],
+        kind: "Tradeoff",
+        title: "A design system, not a style guide",
+        situation: "The initial preference was a style guide and a visual refresh of the components that were already built, not a design system.",
+        decision: "We built the system, but service deliveries couldn’t stop. I audited the existing components, built the critical ones for upcoming services first, and reshuffled the delivery plan around the design-system work.",
+        outcome: "Delivery targets were still met, and 57 services shipped on one system in a year.",
         figures: [{ src: `${dubai}/foundations.png`, w: 1400, h: 1090, alt: "The DubaiNow foundations: primary blue and greys, native iOS and Android type scales, and the 8pt grid.", caption: "Foundations: colour, native type and an 8pt grid." }],
       },
       {
-        eyebrow: "Testing the system",
-        title: "Paper cut-outs to learn how users group components",
-        body: [{
-          type: "list",
-          items: [
-            "Analysed the old app’s components to find which were used most, which set the system’s priorities.",
-            "Tested the designed components with users as paper cut-outs. They thought aloud as they sorted and used them.",
-            "Refactored the components on that feedback, then released them. Duplicates were removed and broken components fixed.",
-          ],
-        }],
-        figures: [{ src: `${dubai}/paper-testing.png`, w: 2960, h: 888, alt: "The first components in Figma, users sorting printed paper cut-outs of them, and the refactored component library.", caption: "From first components, to paper testing, to the released library." }],
-      },
-      {
-        eyebrow: "Adoption",
-        title: "A system the whole team uses",
-        body: [{
-          type: "definitions",
-          items: [
-            { label: "Education", body: "Weekly presentations to the whole team with success stories and challenges, followed by brainstorming. Team members helped name and explain components." },
-            { label: "Documentation", body: "An internal site in Confluence, where anyone can look up a component’s behaviour, specs, Zeplin links, constraints and best practice." },
-            { label: "Testing", body: "When developers finished a component, I ran an expert review of the built UI, then tested it again with users." },
-          ],
-        }],
-        figures: [
-          { src: `${dubai}/components.png`, w: 840, h: 788, alt: "Isometric view of the DubaiNow component library: inputs, alerts, cells, steppers and payment totals." },
-          { src: `${dubai}/documentation.png`, w: 700, h: 788, alt: "The design system documentation site showing a profile card component with its variants and code.", caption: "The component library, and its documentation." },
-        ],
-      },
-      {
-        eyebrow: "Part 2 · Services",
-        title: "Every service: requirement, service diagram, UI",
-        body: [{ type: "text", text: "Each service started with the government entity that owns it, and its requirement was sometimes a single line. I turned it into a service diagram, then designed the UI from system components. When a component was missing, I created it with its use cases and added it to the system through governance." }],
-        steps: [
-          { label: "Understand", actor: "Entity stakeholders", body: "Gather the requirement in a meeting with the government entity." },
-          { label: "Service diagram", body: "A flow diagram, as detailed as the service’s complexity needs." },
-          { label: "UI design", body: "Screens built from design system components, with new ones governed into the system." },
-        ],
-        figures: [{ src: `${dubai}/service-diagrams.png`, w: 2938, h: 900, alt: "Service diagrams: the full residency service flow by stage, the GDRFA reports flow, and the mobile contracts flow from sketch to wireframes.", caption: "Service diagrams for residency, GDRFA reports and mobile contracts." }],
-      },
-      {
-        eyebrow: "Service redesign",
-        title: "Get Residency, rebuilt on the system",
-        body: [{ type: "text", text: "The same steps, costs and fields, moved onto system components: step cards with a status and a start action, grouped form fields, and the standard header, Continue button and tab bar." }],
-        comparisons: [{
-          title: "Get Residency, before and after",
-          labels: ["Before", "After"],
-          before: { src: `${dubai}/residency-before.png`, w: 1600, h: 1040, alt: "The old Get Residency service: an orange-headed steps list, a sponsor form and a passport details form." },
-          after: { src: `${dubai}/residency-after.png`, w: 1600, h: 1040, alt: "The redesigned Get Residency service on the design system: step cards with cost and duration, application details and passport details." },
-          caption: "Residency category: the Get Residency service redesigned on the design system.",
-        }],
-      },
-      {
-        eyebrow: "Service in focus",
-        title: "Report Accident: a collision report without a station visit",
-        body: [
-          {
-            type: "definitions",
-            items: [
-              { label: "Project goal", body: "A DubaiNow service to report a collision between vehicles." },
-              { label: "User goal", body: "Get an accident report to repair the car and claim the cost from insurance." },
-              { label: "Prerequisite", body: "Dubai residents and expats with UAE Pass access." },
-            ],
-          },
-          {
-            type: "list",
-            items: [
-              "The location is picked on the map first, so nobody types an address at the roadside.",
-              "At least two vehicles are involved, so the vehicle count starts at 2 and can’t go lower.",
-              "Saved vehicles and drivers come first, with manual entry and plate scan as fallbacks.",
-              "Each vehicle gets its own plate, driver and up to four damage photos.",
-              "Anyone unsure who is liable is sent to the nearest police station, not forced to guess.",
-            ],
-          },
-        ],
-        steps: [
-          { label: "Location & vehicles", body: "Pin the accident on the map and set the number of vehicles." },
-          { label: "Accident details", body: "Plate, driver and damage pictures for each vehicle." },
-          { label: "Liability", body: "Select who is liable, or go to the nearest police station." },
-          { label: "Report history", body: "Submit, then see the issued report from the report history." },
-        ],
-        figures: [
-          { src: `${dubai}/accident-location.png`, w: 1792, h: 640, alt: "The first step: the accident pinned on the map, and a stepper for the number of vehicles that starts at two." },
-          { src: `${dubai}/accident-details.png`, w: 1792, h: 1215, alt: "Accident details for each vehicle: plate from the user’s vehicle list, driver from their drivers list, and damage pictures." },
-          { src: `${dubai}/accident-liability.png`, w: 1792, h: 700, alt: "Selecting who is liable for the accident, then the submitted report in the report history.", caption: "Location, accident details, then liability and the report." },
-        ],
-      },
-      {
-        eyebrow: "Results",
-        title: "57 services in a year, and CSAT at 70%",
-        body: [{
-          type: "definitions",
-          items: [
-            { label: "New services", body: "28 new services delivered within a year, against a target of 20." },
-            { label: "Enhanced services", body: "29 existing services redesigned on the design system in the same year." },
-            { label: "Satisfaction", body: "The redesigned services reached a CSAT score of 70%, above the 60% target." },
-          ],
-        }],
-        figures: [{ src: `${dubai}/accident-screens.png`, w: 1792, h: 1008, alt: "Report Accident screens on angled phones: the Police category, vehicle count, vehicle plates and liability." }],
+        kind: "Roadblock",
+        title: "A system the whole team builds, not one designers hand over",
+        situation: "Squads had built components in silos, each with its own behaviours. A library alone wouldn’t change that.",
+        decision: "I made documentation the team’s single source of truth: foundations, component specs, when to use a component and when not to, and how to retrieve and implement it. Everyone worked from the same principles before design began.",
+        outcome: "Teams understood and followed the system, rather than just pulling components from the library.",
+        figures: [{ src: `${dubai}/documentation.png`, w: 700, h: 788, aspect: "16 / 9", alt: "The design system documentation site showing a profile card component with its variants and code.", caption: "The documentation site." }],
       },
     ],
+    lessons: { differently: ["Establish a dedicated design-system custodian from day one, and make documentation and implementation validation part of the development lifecycle, not separate activities or a final handover task."] }, // owner, 2026-12-30
     conclusion: {
-      statement: ["The DubaiNow app, with its new brand identity and services built on one system,", "won ICXA’s Gold Award in 2020 for “Customer at heart of everything.”"],
-      rest: "The design system came first, and it is why 57 services could ship in a year and still feel like one app.",
+      statement: ["A design system is not a one-time deliverable.", "It is a continuous cycle of design, documentation, implementation, validation and refinement."],
+      rest: "Documentation has to happen alongside every component, not after the library is finished. And someone has to own the system: deciding what becomes a component or a variant, and checking what developers build against the specs.",
     },
   },
   {

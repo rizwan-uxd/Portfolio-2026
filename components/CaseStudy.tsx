@@ -164,7 +164,7 @@ function ResultView({ result }: { result: Result }) {
           ))}
         </ul>
       </div>
-      <Visuals figures={result.figures} />
+      <Visuals comparisons={result.comparisons} figures={result.figures} />
       {result.note && <p className="micro text-muted-foreground lg:px-12 lg:pb-12 lg:pt-4">{result.note}</p>}
     </section>
   );
