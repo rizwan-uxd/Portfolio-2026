@@ -383,7 +383,7 @@ export const caseStudies: CaseStudy[] = [
     // Figures follow the owner's PDF portfolio 3.0 (case study 02, pages 08 to 12) and the owner's outcome summary of 2026-11-04:
     // three reported outcomes (digital customer retention, NPS, complaints). Feature engagement stays unquantified. Objective 3
     // (conversion) had no result and is removed (owner, 2026-12-31). Bill payment 5 → 2.5 min is on the owner's PDF slide 08 (owner, 2026-12-31). Formal usability testing never fitted the sprints, so
-    // guerrilla testing and paper sketches were the method, not a gap; rework came on features new to retail banking (owner, 2026-12-31).
+    // guerrilla testing and paper sketches were the method, not a gap. The voucher switch and the spending resize are the owner's accounts (2026-12-31).
     slug: "emirates-islamic-digital-ux",
     title: ["Emirates Islamic", "Digital UX"],
     eyebrow: "Product design · Banking",
@@ -425,16 +425,20 @@ export const caseStudies: CaseStudy[] = [
         figures: [{ src: `${emirates}/story-map.png`, w: 1566, h: 975, alt: "User story map: the squad’s objectives across the top, the epics that serve each, and user stories below in P1, P2 and P3 rows.", caption: "User story mapping, prioritised by impact against each objective." }],
       },
       {
+        kind: "Pivot",
+        title: "Customers wanted to send in their own currency",
+        situation: "The requirement for voucher transfer was a voucher in one currency: the destination currency.",
+        decision: "Customer feedback from the channels showed that some users preferred to send from the origin currency. I added a currency switch to the transfer details, a deviation from the requirement, and pitched it to the team.",
+        outcome: "The pitch was accepted, and voucher transfer shipped with the switch.",
+        figures: [{ src: `${emirates}/voucher-switch.png`, w: 2000, h: 1240, alt: "The voucher transfer details screen, with an AED and USD switch next to the amount field.", caption: "Voucher transfer after the change. Before, there was no currency switch." }],
+      },
+      {
         kind: "Tradeoff",
-        title: "Testing that fits the sprint, not the textbook",
-        situation: "The timeline couldn’t afford formal usability testing, and I was the only designer in the squad.",
-        decision: "I sized the process to the work: new features got page flows, information architecture and wireframes, minor requirements went from paper sketches straight to UI. I validated each design with guerrilla usability testing, with employees outside the squad, and sometimes with paper sketches.",
-        outcome: "Designs were tested inside every sprint. Features new to retail banking, like cardless withdrawal, still needed rework after testing.",
-        flows: [
-          { label: "New features", steps: ["Understand", "Page flow + IA", "Wireframes", "UI design", "Guerrilla test"], validated: true },
-          { label: "Minor changes", steps: ["Understand", "Paper sketches", "UI design", "Guerrilla test"], validated: true },
-        ],
-        figures: [{ src: `${emirates}/detail-2.png`, w: 1260, h: 648, alt: "New digital features, cardless cash withdrawal and Noqodi payments, and financial budgeting enhancements on the tablet app." }],
+        title: "Sizing a feature up, not down",
+        situation: "Manage spendings was a 5-point story with a minimal approach.",
+        decision: "I introduced a bubble chart of spending by category, with weekly and monthly trends behind it, and convinced the team it was an 8-point story that needed a full sprint.",
+        outcome: "It got a full sprint at its real size, close to 12 to 15 screens.",
+        figures: [{ src: `${emirates}/spending-views.png`, w: 2000, h: 1126, alt: "Manage spendings: a bubble chart of spending by category, then weekly and monthly shopping trends with transactions.", caption: "Three of the 12 to 15 screens." }],
       },
     ],
     lessons: {},
