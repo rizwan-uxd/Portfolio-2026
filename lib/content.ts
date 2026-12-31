@@ -180,52 +180,6 @@ export const works: Work[] = [
     year: "2019 – 2022"
   },
   {
-    slug: "secure-communication-app",
-    title: "Secure Communication App",
-    metric: "3 months",
-    metricLabel: "Dev time saved",
-    metricNote: "One design system served two product lines.",
-    chip: "Design systems",
-    summary: "Designed a secure enterprise communication platform for iOS, Android and desktop, on a scalable design system with light and dark themes that standardised workflows across two product lines.",
-    overview: [
-      "SecureLine is a secure communication application designed for the defence industry. Its military-grade encryption lets employees within the organisation collaborate and share information seamlessly, schedule meetings, message each other, and hold voice and video calls.",
-      "This case study explores the journey of converting a one line sentence from leadership to a full scale enterprise application with a custom built design system to a highest level of security, highlighting the challenges faced, the approach taken to address them, and the results achieved."
-    ],
-    facts: [
-      {
-        label: "Role",
-        value: "Senior Product Designer"
-      },
-      {
-        label: "Services",
-        value: "UX, Design system"
-      }
-    ],
-    initialScreens: 2,
-    screens: [
-      {
-        src: "/images/work/secure-communication-app/banner.png",
-        w: 2560,
-        h: 1440,
-        alt: "Secure Communication App"
-      },
-      {
-        src: "/images/work/secure-communication-app/detail-1.png",
-        w: 1400,
-        h: 866,
-        alt: "Secure Communication App, process detail 1"
-      },
-      {
-        src: "/images/work/secure-communication-app/detail-2.png",
-        w: 1290,
-        h: 740,
-        alt: "Secure Communication App, process detail 2"
-      }
-    ],
-    client: "Confidential",
-    year: "2024"
-  },
-  {
     slug: "emirates-islamic-digital-ux",
     title: "Emirates Islamic Digital UX",
     metric: "55%",
@@ -489,7 +443,6 @@ export const graphSection = {
     { node: "hajj-platform", title: "Hajj operations platform", body: "A PowerPoint- and meeting-driven reporting process became a connected enterprise platform, cutting the daily operations report from about 2 hours to 25 minutes (estimated)." },
     { node: "ai-copilot", title: "AI Banking Copilot", body: "An intent-driven banking copilot, from concept to a working React Native prototype in 3 days with Claude Code and Cursor." },
     { node: "dubainow", title: "DubaiNow", body: "A design system for a large-scale government app carried 57 services in a year to a 70% CSAT score, and won an ICXA award in 2020." },
-    { node: "secure-comms", title: "Secure Communication App", body: "A scalable design system with reusable components saved 3 months of development time." },
     { node: "ai-copilot", path: ["bny", "ai-copilot"], title: "Trace any path", body: "From usability analyst at BNY Mellon in 2008 to an AI copilot for ADCB in 2025, connected through banking. Pick any two points above to trace your own." },
   ] as { node: string; path?: [string, string]; title: string; body: string }[],
 };

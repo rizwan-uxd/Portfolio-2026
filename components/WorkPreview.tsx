@@ -8,7 +8,6 @@ import type { Work } from "@/lib/content";
 const shape: Record<string, { variant: "featured" | "grid"; ratio: number }> = {
   "hajj-operations-platform": { variant: "featured", ratio: 21 / 9 },
   "dubainow-mobile-app": { variant: "featured", ratio: 21 / 9 },
-  "secure-communication-app": { variant: "grid", ratio: 4 / 3 },
   "emirates-islamic-digital-ux": { variant: "grid", ratio: 4 / 3 },
 };
 

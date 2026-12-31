@@ -106,7 +106,7 @@ export function FeatureList({ items }: { items: Feature[] }) {
 
 // Illustrations, drawn with tokens. In cards they move on the card's hover; in the list, when their step is chosen (on).
 function Art({ art, on, points }: { art: FeatureArt; on?: boolean; points?: string[] }) {
-  if (art === "secure-chat") {
+  if (art === "team-chat") {
     // Messages travel inside a shield, which locks on hover.
     return (
       <div className="relative flex size-28 items-center justify-center">
