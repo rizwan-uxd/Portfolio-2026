@@ -4,6 +4,7 @@
 // headline figure is the owner's deck estimate (2 h to 25 min, 79%, owner 2026-12-27), always labelled estimated. SecureLine's client stays confidential.
 
 import type { CaseIconName } from "@/components/CaseFeatures";
+import { isShown } from "@/lib/content";
 
 export type Figure = {
   src: string; w: number; h: number; alt: string; caption?: string;
@@ -88,7 +89,7 @@ const copilotPrototype = "https://ai-banking-copilot.vercel.app/";
 const copilotRepository = "https://github.com/rizwan-uxd/AI-banking-copilot";
 
 // Each page's More works shows the next two in this order, so every case study is linked from another.
-export const caseStudies: CaseStudy[] = [
+const allCaseStudies: CaseStudy[] = [
   {
     // Story-first rewrite (2026-12-27, proposed): result first, two pivotal moments, then the lesson. Facts come from the
     // earlier page or the owner's Hajj deck (slides 03 and 04, confirmed 2026-12-27). "What I'd do differently" is the owner's (2026-12-27).
@@ -644,6 +645,9 @@ export const caseStudies: CaseStudy[] = [
     conclusion: { statement: ["The AI does the thinking.", "The customer stays in control."], rest: "It understands the goal, reasons over the customer’s own data and recommends the next step, but nothing happens until the customer confirms." }, // owner, 2026-11-03
   },
 ];
+// Hidden works (lib/content.ts) get no page and no More works link.
+export const caseStudies = allCaseStudies.filter((study) => isShown(study.slug));
+
 
 export const caseStudySection = {
   back: "Back to work",

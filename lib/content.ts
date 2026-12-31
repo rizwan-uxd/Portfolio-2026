@@ -53,8 +53,14 @@ export type Work = {
   screens: WorkScreen[];
 };
 
+// Case studies taken off the site but kept in the repo so they can come back (owner, 2026-12-31: hide SecureLine).
+// A hidden slug drops out of Selected works, its /work page, the sitemap, More works, the graph and the AI twin.
+// Remove a slug here to bring it back.
+export const hiddenWorks: string[] = ["secure-communication-app"];
+export const isShown = (slug: string) => !hiddenWorks.includes(slug);
+
 // All of this comes from the live site (home page cards and /work/<slug> pages), and the images from its /images/work.
-export const works: Work[] = [
+const allWorks: Work[] = [
   {
     slug: "hajj-operations-platform",
     title: "Hajj Enterprise Operations Platform",
@@ -273,6 +279,8 @@ export const works: Work[] = [
     year: "2018"
   }
 ];
+export const works = allWorks.filter((w) => isShown(w.slug));
+
 
 export const worksSection = {
   heading: ["Selected works", "Enterprise impact"], // 2nd line muted

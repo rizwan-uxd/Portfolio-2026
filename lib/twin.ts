@@ -1,7 +1,7 @@
 // Answers for the AI twin. No model yet (CLAUDE.md, out of scope for v1): a question is matched to a topic by
 // keywords, and every answer is built from the works and the CV in lib/content.ts, so it can't say anything they don't.
 // The chat only talks to /api/twin, so a real model can replace answer() without touching the UI.
-import { aiTwin, cv, person, services, works, worksSection } from "@/lib/content";
+import { aiTwin, cv, isShown, person, services, works, worksSection } from "@/lib/content";
 
 export type TwinLink = { href: string; label: string };
 export type TwinAnswer = { lead: string; points?: string[]; link?: TwinLink };
@@ -63,7 +63,7 @@ const topics: { keywords: string[]; answer: TwinAnswer }[] = [
   },
   {
     keywords: ["design systems?", "components?", "tokens?", "governance"],
-    answer: { lead: service("Scalable Design Systems & Token Ops").description, points: [systemsAcrossProducts, systemFoundations, result("secure-communication-app")] },
+    answer: { lead: service("Scalable Design Systems & Token Ops").description, points: [systemsAcrossProducts, systemFoundations, ...(isShown("secure-communication-app") ? [result("secure-communication-app")] : [])] },
   },
   {
     keywords: ["services?", "offer", "what (do|can) you do", "research", "discovery", "usability", "user testing", "process", "approach", "ux"],
@@ -102,10 +102,11 @@ const topics: { keywords: string[]; answer: TwinAnswer }[] = [
     keywords: ["dubainow", "dubai now"],
     answer: { lead: work("dubainow-mobile-app").summary, points: [dubaiNow, result("dubainow-mobile-app"), cv.award], link: caseStudy("dubainow-mobile-app") },
   },
-  {
+  // Off while the case study is hidden (lib/content.ts hiddenWorks).
+  ...(isShown("secure-communication-app") ? [{
     keywords: ["secure", "securelink", "secureline", "communication"],
     answer: { lead: work("secure-communication-app").summary, points: [result("secure-communication-app")], link: caseStudy("secure-communication-app") },
-  },
+  }] : []),
   {
     keywords: ["emirates islamic", "eib", "islamic"],
     answer: { lead: work("emirates-islamic-digital-ux").summary, points: [billPayment, adoption, result("emirates-islamic-digital-ux")], link: caseStudy("emirates-islamic-digital-ux") },

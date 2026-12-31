@@ -1,6 +1,6 @@
 // Career knowledge graph. Every node comes from lib/content.ts (the CV and the works) or from the live site's About stats,
 // and every cross-link is stated in those sources, so the graph can't claim anything they don't.
-import { brands, cv, works } from "@/lib/content";
+import { brands, cv, isShown, works } from "@/lib/content";
 
 export type GraphCategory = "companies" | "industries" | "skills" | "tools" | "projects" | "certifications" | "impact";
 export type GraphNode = {
@@ -118,7 +118,7 @@ const groups: Record<GraphCategory, { title: string; seeds: Seed[] }> = {
       { id: "review-platform", label: "Review platform", title: "Project submission and review platform", detail: reviewPlatform, when: job("horizontal").dates },
       { id: "ai-copilot", label: "AI Banking Copilot", detail: copilot, when: job("adcb").dates },
       { id: "banking-concepts", label: "AI banking concepts", title: "AI-powered banking concepts", detail: bankingConcepts, when: job("adcb").dates },
-      project("secure-comms", "Secure comms", "secure-communication-app"),
+      ...(isShown("secure-communication-app") ? [project("secure-comms", "Secure comms", "secure-communication-app")] : []),
       project("dubainow", "DubaiNow", "dubainow-mobile-app"),
       { id: "invest-in-dubai", label: "Invest in Dubai", detail: investInDubai, when: job("digital-dubai").dates },
       project("emirates-islamic", "Emirates Islamic", "emirates-islamic-digital-ux"),
@@ -139,7 +139,7 @@ const groups: Record<GraphCategory, { title: string; seeds: Seed[] }> = {
       metric("impact-hajj", "hajj-operations-platform"),
       { id: "impact-reviews", label: "-35%", title: "35% fewer review cycles", detail: reviewPlatform },
       { id: "impact-copilot", label: "3 days", title: "3 days from concept to prototype", detail: copilot },
-      metric("impact-secure", "secure-communication-app"),
+      ...(isShown("secure-communication-app") ? [metric("impact-secure", "secure-communication-app")] : []),
       metric("impact-dubainow", "dubainow-mobile-app"),
       { id: "impact-invest", label: "+20%", title: "+20% new-user onboarding", detail: investInDubai },
       metric("impact-islamic", "emirates-islamic-digital-ux"),
@@ -192,7 +192,8 @@ const crossLinks: [string, string][] = [
 export const graphLinks: GraphLink[] = [
   ...categoryIds.map((c): GraphLink => ({ a: "rizwan", b: c, kind: "spoke" })),
   ...categoryIds.flatMap((c) => groups[c].seeds.map((s): GraphLink => ({ a: c, b: s.id, kind: "structure" }))),
-  ...crossLinks.map(([a, b]): GraphLink => ({ a, b, kind: "cross" })),
+  // Links to a hidden work's nodes drop out with them.
+  ...crossLinks.filter((ends) => ends.every((id) => graphNodes.some((n) => n.id === id))).map(([a, b]): GraphLink => ({ a, b, kind: "cross" })),
 ];
 
 export const nodeById = new Map(graphNodes.map((n) => [n.id, n]));
