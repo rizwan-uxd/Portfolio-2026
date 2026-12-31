@@ -379,13 +379,15 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    // Figures follow the owner's PDF portfolio 3.0 (case study 02, pages 08 to 12) and the owner's outcome summary of 2026-11-04,
-    // which is final: three reported outcomes (digital customer retention, NPS, complaints). Feature engagement stays unquantified, and the
-    // 85% feedback figure is out. Objective 3 (conversion) has no reported result, so none is claimed.
+    // Story-first rewrite (owner, 2026-12-31), same template as Hajj and DubaiNow: result, two pivotal moments, what was learned.
+    // Figures follow the owner's PDF portfolio 3.0 (case study 02, pages 08 to 12) and the owner's outcome summary of 2026-11-04:
+    // three reported outcomes (digital customer retention, NPS, complaints). Feature engagement stays unquantified. Objective 3
+    // (conversion) had no result and is removed (owner, 2026-12-31). Bill payment 5 → 2.5 min is on the owner's PDF slide 08 (owner, 2026-12-31). Formal usability testing never fitted the sprints, so
+    // guerrilla testing and paper sketches were the method, not a gap; rework came on features new to retail banking (owner, 2026-12-31).
     slug: "emirates-islamic-digital-ux",
     title: ["Emirates Islamic", "Digital UX"],
     eyebrow: "Product design · Banking",
-    subtitle: "Turning low digital engagement into repeat usage for Emirates Islamic’s existing customers, as the only designer in an agile squad.",
+    subtitle: "Customers weren’t coming back, so I redesigned the way they pay, send and withdraw money.", // owner's PDF slide 07
     summary: "Fixed recurring pain points and shipped customer-requested features across Emirates Islamic’s mobile, tablet and online banking, lifting digital customer retention from below 20% to a weekly average of 55% in 20 sprints.",
     tags: ["Banking B2C", "Mobile, tablet + online banking", "Sole designer in an agile squad", "20 sprints"],
     links: [
@@ -395,119 +397,49 @@ export const caseStudies: CaseStudy[] = [
     meta: [
       { label: "Client", value: "Emirates Islamic Bank" },
       { label: "Year", value: "2018" },
-      { label: "Role", value: "Product Designer" },
+      { label: "Role", value: "Sole product designer" },
       { label: "Platforms", value: "Mobile, tablet apps & online banking" },
       { label: "Timeline", value: "10 months · 20 two-week sprints" },
     ],
     hero: { src: `${emirates}/banner.png`, w: 2560, h: 1440, alt: "The Emirates Islamic website on desktop next to the EI+ mobile app login screen." },
     thumbnail: `${emirates}/banner.png`,
-    sections: [
+    sections: [],
+    result: {
+      title: "Retention beat its target, and bill payment time halved",
+      impact: [
+        { value: "55%", label: "Digital customer retention", body: "A weekly average by sprint 20, up from below 20%, against a target of above 50%." },
+        { value: "5 → 2.5 min", label: "To pay a bill", body: "Bill payment task time halved through usability testing and iteration." },
+        { value: "85+", label: "NPS", body: "Customer advocacy exceeded 85, and complaints fell to fewer than 3 a week by sprint 18." },
+      ],
+      figures: [{ src: `${emirates}/detail-1.png`, w: 1260, h: 648, alt: "International transfer on mobile, before and after the enhancement.", caption: "International transfer: a recurring pain point, before and after." }],
+      note: "Measured with digital traffic analytics on customers returning after 30 days, customer NPS scores, and weekly complaint volume across sprint releases.",
+    },
+    moments: [
       {
-        eyebrow: "Overview",
-        title: "Overview",
-        body: [
-          { type: "text", text: "Emirates Islamic Bank (EIB) is a United Arab Emirates based bank providing Sharia-compliant banking. As part of the Emirates NBD group, it serves its own base of premium, loyal customers." },
-          { type: "text", muted: true, text: "Those customers were not using digital banking. I was the only designer in the agile squad formed to change that, responsible for all UX from concept to after-live support, across the mobile app, tablet app and online banking website." },
+        kind: "Roadblock",
+        title: "I validated each design need before sprint planning",
+        situation: "The squad worked in two-week sprints across mobile, tablet and online banking, with no time set aside for UX research.",
+        decision: "I moved UX discovery into backlog grooming. Each story was tied to a business goal and a user pain point, prioritised P1 to P3 through user story mapping against the squad’s objectives, and sent to a user survey when it needed more evidence before entering a sprint.",
+        outcome: "Design time went to the high-impact pain points first, and every story entered a sprint with its reason attached.",
+        flows: [{ label: "Each need", steps: ["Validate it first", "Trace the source", "Investigate why", "Sprint planning", "Story mapping", "Sketch and test", "Release"], validated: true }], // owner's PDF slide 07
+        figures: [{ src: `${emirates}/story-map.png`, w: 1566, h: 975, alt: "User story map: the squad’s objectives across the top, the epics that serve each, and user stories below in P1, P2 and P3 rows.", caption: "User story mapping, prioritised by impact against each objective." }],
+      },
+      {
+        kind: "Tradeoff",
+        title: "Testing that fits the sprint, not the textbook",
+        situation: "The timeline couldn’t afford formal usability testing, and I was the only designer in the squad.",
+        decision: "I sized the process to the work: new features got page flows, information architecture and wireframes, minor requirements went from paper sketches straight to UI. I validated each design with guerrilla usability testing, with employees outside the squad, and sometimes with paper sketches.",
+        outcome: "Designs were tested inside every sprint. Features new to retail banking, like cardless withdrawal, still needed rework after testing.",
+        flows: [
+          { label: "New features", steps: ["Understand", "Page flow + IA", "Wireframes", "UI design", "Guerrilla test"], validated: true },
+          { label: "Minor changes", steps: ["Understand", "Paper sketches", "UI design", "Guerrilla test"], validated: true },
         ],
-      },
-      {
-        eyebrow: "The problem",
-        title: "Low engagement, frequent complaints",
-        body: [
-          { type: "text", text: "Emirates Islamic’s existing customers showed low engagement with digital channels: digital user retention was below 20%. The customers who did use digital services complained often, through retail branches and app store reviews." },
-          {
-            type: "list",
-            items: [
-              "Low digital engagement limited the bank’s cost-saving opportunities and revenue growth.",
-              "Frequent complaints risked customer satisfaction and retention. Left unresolved, they meant higher operational costs and missed opportunities to grow through digital channels.",
-            ],
-          },
-        ],
-      },
-      {
-        eyebrow: "Goals & objectives",
-        title: "Three objectives for the squad",
-        body: [{ type: "text", text: "The goal was to enhance the overall user experience and increase digital adoption among existing customers. For UX, that became three objectives." }],
-        steps: [
-          { label: "Objective 1", body: "Fix at least 70% of the high-impact user pain points identified by the business." },
-          { label: "Objective 2", body: "Increase the digital user retention rate to above 50%." },
-          { label: "Objective 3", body: "Increase the conversion rate of digital banking users by at least 20%." },
-        ],
-      },
-      {
-        eyebrow: "Process",
-        title: "UX inside a two-week sprint cycle",
-        body: [{ type: "text", text: "The squad had limited time, so the challenge was fitting UX methods into agile. After a stakeholder workshop, UX discovery happened mainly at the product backlog stage." }],
-        steps: [
-          { label: "Backlog grooming", actor: "UX discovery", body: "Understood the business goal and user pain point behind each story. Validated and grouped stories, prioritised them through user story mapping, and sent a user survey when a story needed more evidence before entering a sprint." },
-          { label: "Sprint planning", actor: "Sizing", body: "Assigned story points by effort, sorted stories into small, medium and large, and explained the rationale for prioritising each design deliverable." },
-          { label: "Agile sprints", actor: "Testing", body: "Paper sketches for brainstorming, guerrilla testing with employees outside the squad to check each design hypothesis, and competitor analysis of similar finance products." },
-        ],
-        figures: [{ src: `${emirates}/story-map.png`, w: 1566, h: 975, alt: "User story map: the squad’s three objectives across the top, the epics that serve each, and user stories below in P1, P2 and P3 rows.", caption: "User story mapping, prioritised by impact against each objective." }],
-      },
-      {
-        eyebrow: "UI design during sprints",
-        title: "Two design tracks, sized to the work",
-        body: [
-          {
-            type: "definitions",
-            items: [
-              { label: "New features", body: "Understand → Page flow and information architecture → Wireframes → UI design → Testing." },
-              { label: "Minor requirements", body: "Understand → Paper sketches → UI design → Testing." },
-            ],
-          },
-          { type: "text", muted: true, text: "Work designed in sprints included ATM self-withdrawal on mobile (a new feature), the NOL top-up redesign, international transfer, and spending analysis and bill payments in online banking." },
-        ],
-        figures: [
-          { src: `${emirates}/detail-1.png`, w: 1260, h: 648, alt: "International transfer on mobile, before and after the enhancement." },
-          { src: `${emirates}/detail-2.png`, w: 1260, h: 648, alt: "New digital features, cardless cash withdrawal and Noqodi payments, and financial budgeting enhancements on the tablet app." },
-        ],
-      },
-      {
-        eyebrow: "Outcomes",
-        title: "Retention up, complaints down",
-        body: [{
-          type: "definitions",
-          items: [
-            { label: "Digital customer retention", body: "Increased from below 20% to a weekly average of 55% by sprint 20, beating the 50% target." },
-            { label: "Customer advocacy (NPS)", body: "Exceeded 85." },
-            { label: "Customer complaints", body: "Reduced to fewer than 3 per week by sprint 18." },
-            { label: "Feature engagement", body: "Newly introduced features showed returning and regular customer usage." },
-          ],
-        }],
-      },
-      {
-        eyebrow: "Why it worked",
-        title: "Why the numbers moved",
-        body: [{
-          type: "list",
-          items: [
-            "Improved existing banking journeys by addressing recurring customer pain points.",
-            "Reduced customer friction and improved the overall digital banking experience.",
-            "Introduced customer-requested features to address unmet needs.",
-            "Encouraged repeat usage and stronger engagement with digital banking services.",
-            "Improved customer advocacy and reduced recurring complaints.",
-          ],
-        }],
-      },
-      {
-        eyebrow: "Measurement",
-        title: "How we measured it",
-        body: [{
-          type: "definitions",
-          items: [
-            { label: "Digital customer retention", body: "Digital traffic analytics tracking returning customers after 30 days." },
-            { label: "NPS", body: "Customer feedback and recommendation scores." },
-            { label: "Customer complaints", body: "Weekly complaint volume, monitored across sprint releases." },
-            { label: "Feature adoption", body: "Unique customers using newly released features." },
-            { label: "Repeat feature usage", body: "Customers returning to use the same features over a defined 30-day period." },
-          ],
-        }],
+        figures: [{ src: `${emirates}/detail-2.png`, w: 1260, h: 648, alt: "New digital features, cardless cash withdrawal and Noqodi payments, and financial budgeting enhancements on the tablet app." }],
       },
     ],
+    lessons: {},
     conclusion: {
-      statement: ["Twenty sprints took digital customer retention from below 20% to a weekly average of 55%,", "with NPS above 85 and complaints under 3 a week by sprint 18."],
-      rest: "The lesson I carry forward: guerrilla testing validated assumptions quickly, but a few stories still needed rework, so formal usability testing belongs inside the sprints.",
+      statement: ["On tight sprints, guerrilla testing and paper sketches", "validate fast enough to keep the design honest."],
     },
   },
   {
