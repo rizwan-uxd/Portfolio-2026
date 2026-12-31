@@ -412,7 +412,7 @@ export const caseStudies: CaseStudy[] = [
         { value: "85+", label: "NPS", body: "Customer advocacy exceeded 85, and complaints fell to fewer than 3 a week by sprint 18." },
       ],
       figures: [{ src: `${emirates}/detail-1.png`, w: 1260, h: 648, alt: "International transfer on mobile, before and after the enhancement.", caption: "International transfer: a recurring pain point, before and after." }],
-      note: "Measured with digital traffic analytics on customers returning after 30 days, customer NPS scores, and weekly complaint volume across sprint releases.",
+      note: "Measured with digital traffic analytics on customers returning after 30 days, the bank’s digital journey analytics for bill payment time (from starting a payment to its success), customer NPS scores, and weekly complaint volume across sprint releases.", // bill payment method: owner, 2026-12-31
     },
     moments: [
       {
