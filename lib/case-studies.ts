@@ -408,8 +408,8 @@ export const caseStudies: CaseStudy[] = [
       title: "Retention beat its target, and bill payment time halved",
       impact: [
         { value: "55%", label: "Digital customer retention", body: "A weekly average by sprint 20, up from below 20%, against a target of above 50%." },
-        { value: "5 → 2.5 min", label: "To pay a bill", body: "Bill payment task time halved through usability testing and iteration." },
-        { value: "85+", label: "NPS", body: "Customer advocacy exceeded 85, and complaints fell to fewer than 3 a week by sprint 18." },
+        { value: "5 → 2.5 min", label: "To pay a bill", body: "Bill payment task time halved through guerrilla usability testing and iteration." },
+        { value: "85+", label: "NPS", body: "Net Promoter Score exceeded 85, and complaints fell to fewer than 3 a week by sprint 18." },
       ],
       figures: [{ src: `${emirates}/detail-1.png`, w: 2052, h: 1036, alt: "International transfer on mobile, before and after the enhancement.", caption: "International transfer: a recurring pain point, before and after." }],
       note: "Measured with digital traffic analytics on customers returning after 30 days, the bank’s digital journey analytics for bill payment time (from starting a payment to its success), customer NPS scores, and weekly complaint volume across sprint releases.", // bill payment method: owner, 2026-12-31
@@ -419,7 +419,7 @@ export const caseStudies: CaseStudy[] = [
         kind: "Roadblock",
         title: "I validated each design need before sprint planning",
         situation: "The squad worked in two-week sprints across mobile, tablet and online banking, with no time set aside for UX research.",
-        decision: "I moved UX discovery into backlog grooming. Each story was tied to a business goal and a user pain point, prioritised P1 to P3 through user story mapping against the squad’s objectives, and sent to a user survey when it needed more evidence before entering a sprint.",
+        decision: "I moved UX discovery into backlog grooming. Before sprint planning, I traced where each need came from and why it mattered, tied it to a business goal and a user pain point, and sent a user survey when it needed more evidence. In sprint planning we picked stories by complexity and understanding, then ranked them by priority (P1 to P3) through user story mapping against the squad’s objectives.",
         outcome: "Design time went to the high-impact pain points first, and every story entered a sprint with its reason attached.",
         flows: [{ label: "Each need", steps: ["Validate it first", "Trace the source", "Investigate why", "Sprint planning", "Story mapping", "Sketch and test", "Release"], validated: true }], // owner's PDF slide 07
         figures: [{ src: `${emirates}/story-map.png`, w: 1566, h: 975, alt: "User story map: the squad’s objectives across the top, the epics that serve each, and user stories below in P1, P2 and P3 rows.", caption: "User story mapping, prioritised by impact against each objective." }],
