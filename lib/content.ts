@@ -258,8 +258,8 @@ export const works: Work[] = [
       },
       {
         src: "/images/work/emirates-islamic-digital-ux/detail-1.png",
-        w: 1260,
-        h: 648,
+        w: 2052,
+        h: 1036,
         alt: "International transfer on mobile, before and after the enhancement."
       },
       {
