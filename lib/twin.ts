@@ -63,7 +63,7 @@ const topics: { keywords: string[]; answer: TwinAnswer }[] = [
   },
   {
     keywords: ["design systems?", "components?", "tokens?", "governance"],
-    answer: { lead: service("Scalable Design Systems & Token Ops").description, points: [systemsAcrossProducts, systemFoundations, result("secure-communication-app")] },
+    answer: { lead: service("Scalable Design Systems & Token Ops").description, points: [systemsAcrossProducts, systemFoundations] },
   },
   {
     keywords: ["services?", "offer", "what (do|can) you do", "research", "discovery", "usability", "user testing", "process", "approach", "ux"],
@@ -101,10 +101,6 @@ const topics: { keywords: string[]; answer: TwinAnswer }[] = [
   {
     keywords: ["dubainow", "dubai now"],
     answer: { lead: work("dubainow-mobile-app").summary, points: [dubaiNow, result("dubainow-mobile-app"), cv.award], link: caseStudy("dubainow-mobile-app") },
-  },
-  {
-    keywords: ["secure", "securelink", "secureline", "communication"],
-    answer: { lead: work("secure-communication-app").summary, points: [result("secure-communication-app")], link: caseStudy("secure-communication-app") },
   },
   {
     keywords: ["emirates islamic", "eib", "islamic"],

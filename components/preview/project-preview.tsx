@@ -4,10 +4,6 @@ import Image from "next/image";
 import { useCallback, useState, type ReactNode } from "react";
 import { PREVIEWS_ENABLED } from "./constants";
 import { PreviewEngine } from "./engine/preview-engine";
-import { SecureCommunicationGridScene } from "./scenes/secure-communication-grid/scene";
-import { secureCommunicationGridTimeline } from "./scenes/secure-communication-grid/timeline";
-import { SecureCommunicationScene } from "./scenes/secure-communication/scene";
-import { secureCommunicationTimeline } from "./scenes/secure-communication/timeline";
 import { DubainowScene } from "./scenes/dubainow/scene";
 import { dubainowTimeline } from "./scenes/dubainow/timeline";
 import { DubainowPosterLayer } from "./scenes/dubainow/poster-layer";
@@ -38,18 +34,12 @@ import { hajjOperationsTimeline } from "./scenes/hajj-operations/timeline";
 //
 // A slug with no entry for its variant falls back to the grey-box fixture below, which
 // is still the right answer for a project with no scene.
+// SecureLine's two scenes (scenes/secure-communication*/) are unregistered while its case study is hidden
+// (owner, 2026-12-31), so they stay out of the bundle. archive/secure-communication-app/README.md restores them.
 const REAL_SCENES: Record<
   string,
-  { timeline: typeof secureCommunicationTimeline; scene: ReactNode }
+  { timeline: typeof dubainowTimeline; scene: ReactNode }
 > = {
-  "secure-communication-app:featured": {
-    timeline: secureCommunicationTimeline,
-    scene: <SecureCommunicationScene />,
-  },
-  "secure-communication-app:grid": {
-    timeline: secureCommunicationGridTimeline,
-    scene: <SecureCommunicationGridScene />,
-  },
   "dubainow-mobile-app:featured": {
     timeline: dubainowTimeline,
     scene: <DubainowScene />,
