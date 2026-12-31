@@ -1,6 +1,6 @@
 // Career knowledge graph. Every node comes from lib/content.ts (the CV and the works) or from the live site's About stats,
 // and every cross-link is stated in those sources, so the graph can't claim anything they don't.
-import { brands, cv, isShown, works } from "@/lib/content";
+import { brands, cv, works } from "@/lib/content";
 
 export type GraphCategory = "companies" | "industries" | "skills" | "tools" | "projects" | "certifications" | "impact";
 export type GraphNode = {
@@ -118,7 +118,6 @@ const groups: Record<GraphCategory, { title: string; seeds: Seed[] }> = {
       { id: "review-platform", label: "Review platform", title: "Project submission and review platform", detail: reviewPlatform, when: job("horizontal").dates },
       { id: "ai-copilot", label: "AI Banking Copilot", detail: copilot, when: job("adcb").dates },
       { id: "banking-concepts", label: "AI banking concepts", title: "AI-powered banking concepts", detail: bankingConcepts, when: job("adcb").dates },
-      ...(isShown("secure-communication-app") ? [project("secure-comms", "Secure comms", "secure-communication-app")] : []),
       project("dubainow", "DubaiNow", "dubainow-mobile-app"),
       { id: "invest-in-dubai", label: "Invest in Dubai", detail: investInDubai, when: job("digital-dubai").dates },
       project("emirates-islamic", "Emirates Islamic", "emirates-islamic-digital-ux"),
@@ -139,7 +138,6 @@ const groups: Record<GraphCategory, { title: string; seeds: Seed[] }> = {
       metric("impact-hajj", "hajj-operations-platform"),
       { id: "impact-reviews", label: "-35%", title: "35% fewer review cycles", detail: reviewPlatform },
       { id: "impact-copilot", label: "3 days", title: "3 days from concept to prototype", detail: copilot },
-      ...(isShown("secure-communication-app") ? [metric("impact-secure", "secure-communication-app")] : []),
       metric("impact-dubainow", "dubainow-mobile-app"),
       { id: "impact-invest", label: "+20%", title: "+20% new-user onboarding", detail: investInDubai },
       metric("impact-islamic", "emirates-islamic-digital-ux"),
@@ -165,7 +163,6 @@ export const graphNodes: GraphNode[] = [
 ];
 
 // Each link below is stated in a CV highlight, a work's summary or facts, or the live site.
-// The Secure Communication App has no employer link because its client is confidential (components.md).
 const crossLinks: [string, string][] = [
   // Where each project happened
   ["horizontal", "hajj-platform"], ["horizontal", "review-platform"],
@@ -175,15 +172,15 @@ const crossLinks: [string, string][] = [
   // Industries
   ["bny", "banking"], ["enbd", "banking"], ["adcb", "banking"], ["digital-dubai", "government"], ["horizontal", "energy"],
   ["etihad", "aviation"], ["danube", "retail"],
-  ["hajj-platform", "energy"], ["hajj-platform", "enterprise"], ["secure-comms", "enterprise"], ["secure-comms", "government"],
+  ["hajj-platform", "energy"], ["hajj-platform", "enterprise"],
   ["dubainow", "government"], ["invest-in-dubai", "government"], ["emirates-islamic", "banking"], ["ai-copilot", "banking"], ["banking-concepts", "banking"],
   // What each project delivered
-  ["hajj-platform", "impact-hajj"], ["review-platform", "impact-reviews"], ["ai-copilot", "impact-copilot"], ["secure-comms", "impact-secure"],
+  ["hajj-platform", "impact-hajj"], ["review-platform", "impact-reviews"], ["ai-copilot", "impact-copilot"],
   ["dubainow", "impact-dubainow"], ["dubainow", "icxa"], ["invest-in-dubai", "impact-invest"], ["emirates-islamic", "impact-islamic"], ["emirates-islamic", "impact-bills"],
   // Skills used
   ["product-discovery", "hajj-platform"], ["product-discovery", "banking-concepts"], ["ux-research", "hajj-platform"], ["usability-testing", "emirates-islamic"],
-  ["information-architecture", "hajj-platform"], ["stakeholder-workshops", "hajj-platform"], ["workflow-design", "secure-comms"], ["journey-mapping", "dubainow"],
-  ["design-systems", "katim"], ["design-systems", "secure-comms"], ["design-systems", "dubainow"], ["design-tokens", "katim"], ["component-systems", "katim"], ["component-systems", "secure-comms"],
+  ["information-architecture", "hajj-platform"], ["stakeholder-workshops", "hajj-platform"], ["journey-mapping", "dubainow"],
+  ["design-systems", "katim"], ["design-systems", "dubainow"], ["design-tokens", "katim"], ["component-systems", "katim"],
   ["ai-native", "ai-copilot"], ["ai-native", "banking-concepts"], ["ai-prototyping", "ai-copilot"],
   // Tools used
   ["claude", "ai-copilot"], ["cursor", "ai-copilot"], ["react-native", "ai-copilot"], ["claude", "ai-prototyping"], ["cursor", "ai-prototyping"],
@@ -192,8 +189,7 @@ const crossLinks: [string, string][] = [
 export const graphLinks: GraphLink[] = [
   ...categoryIds.map((c): GraphLink => ({ a: "rizwan", b: c, kind: "spoke" })),
   ...categoryIds.flatMap((c) => groups[c].seeds.map((s): GraphLink => ({ a: c, b: s.id, kind: "structure" }))),
-  // Links to a hidden work's nodes drop out with them.
-  ...crossLinks.filter((ends) => ends.every((id) => graphNodes.some((n) => n.id === id))).map(([a, b]): GraphLink => ({ a, b, kind: "cross" })),
+  ...crossLinks.map(([a, b]): GraphLink => ({ a, b, kind: "cross" })),
 ];
 
 export const nodeById = new Map(graphNodes.map((n) => [n.id, n]));

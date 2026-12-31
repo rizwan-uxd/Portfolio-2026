@@ -14,10 +14,6 @@ export const workHighlights: Record<string, Highlight[]> = {
     { icon: "component", label: "Design System Approach", body: "Reusable components to establish consistency in all services." },
     { icon: "timer", label: "57 services in a year", body: "28 new and 29 enhanced services shipped on the design system within a year, with CSAT at 70%." },
   ],
-  "secure-communication-app": [
-    { icon: "search", label: "Competitor analysis", body: "Defined primary features to build through secondary research & competitor analysis." },
-    { icon: "user-check", label: "Iterative guerrilla testing", body: "Conducted guerrilla testing for validation to identify usability issues and test design assumptions." },
-  ],
   "emirates-islamic-digital-ux": [
     { icon: "compass", label: "UX discovery in grooming", body: "Story mapping prioritised every user story against the squad’s objectives, with a user survey when a story needed more evidence." },
     { icon: "users", label: "NPS above 85", body: "Customer advocacy exceeded 85, and complaints fell to fewer than 3 a week by sprint 18." },
