@@ -58,7 +58,7 @@ const topics: { keywords: string[]; answer: TwinAnswer }[] = [
     keywords: ["biggest", "wins?", "impact", "results?", "metrics?", "achievement\\w*", "enterprise"],
     answer: {
       lead: "These are the measured results from my work:",
-      points: [...works.map((w) => result(w.slug)), "Project submission and review platform: review cycles reduced by 35%", "Emirates Islamic bill payment: task time from 5 minutes to under 2.5 minutes", "Invest in Dubai: new-user onboarding up 20%"],
+      points: [...works.map((w) => result(w.slug)), "Project submission and review platform: review cycles reduced by 35%", "Emirates Islamic bill payment: task time from 5 minutes to 2.5 minutes", "Invest in Dubai: new-user onboarding up 20%"],
     },
   },
   {

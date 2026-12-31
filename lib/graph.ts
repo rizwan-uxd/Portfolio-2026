@@ -141,7 +141,7 @@ const groups: Record<GraphCategory, { title: string; seeds: Seed[] }> = {
       metric("impact-dubainow", "dubainow-mobile-app"),
       { id: "impact-invest", label: "+20%", title: "+20% new-user onboarding", detail: investInDubai },
       metric("impact-islamic", "emirates-islamic-digital-ux"),
-      { id: "impact-bills", label: "5 to 2.5 min", title: "Bill payment from 5 minutes to under 2.5", detail: billPayment },
+      { id: "impact-bills", label: "5 to 2.5 min", title: "Bill payment from 5 minutes to 2.5", detail: billPayment },
       { id: "impact-adoption", label: "NPS 85+", title: "NPS above 85", detail: "Emirates Islamic: NPS exceeded 85, and complaints fell to fewer than 3 a week by sprint 18." },
       { id: "icxa", label: "ICXA award", title: "ICXA award, 2020", detail: `${cv.award}.` },
       // Stats from the About section of the live site

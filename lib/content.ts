@@ -212,8 +212,8 @@ export const works: Work[] = [
       },
       {
         src: "/images/work/emirates-islamic-digital-ux/detail-1.png",
-        w: 1260,
-        h: 648,
+        w: 2052,
+        h: 1036,
         alt: "International transfer on mobile, before and after the enhancement."
       },
       {
@@ -371,7 +371,7 @@ export const cv = {
       place: "Dubai",
       dates: "Feb 2018 - March 2019",
       highlights: [
-        "Reduced Emirates Islamic bill-payment task time from 5 minutes to under 2.5 minutes through usability testing and iterative UX improvements.",
+        "Reduced Emirates Islamic bill-payment task time from 5 minutes to 2.5 minutes through usability testing and iterative UX improvements.",
         "As the squad's only designer, helped raise Emirates Islamic's digital customer retention from below 20% to a weekly average of 55% (target: above 50%), with NPS above 85 and complaints under 3 a week by sprint 18.",
       ],
     },
