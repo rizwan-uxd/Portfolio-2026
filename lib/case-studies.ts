@@ -443,7 +443,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     lessons: {},
     conclusion: {
-      statement: ["On tight sprints, guerrilla testing and paper sketches", "validate fast enough to keep the design honest."],
+      statement: ["Requirements are a starting point.", "Customer evidence decides the scope, even when that means pitching against the brief."], // owner, 2026-12-31
     },
   },
   {
